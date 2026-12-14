@@ -1,0 +1,1001 @@
+﻿id;query;expected;should_change;group;error_type;split
+1;киндер сюрприз;киндер сюрприз;0;clean;head;tune
+2;грибы;грибы;0;clean;head;tune
+3;огурцы свежие;огурцы свежие;0;clean;head;tune
+4;крабовое мясо;крабовое мясо;0;clean;head;tune
+5;кефир 1%;кефир 1%;0;clean;head;tune
+6;газировка;газировка;0;clean;head;tune
+7;туалетная бумага zewa;туалетная бумага zewa;0;clean;head;test
+8;томаты;томаты;0;clean;head;tune
+9;икра кабачковая;икра кабачковая;0;clean;head;test
+10;бананы свежие;бананы свежие;0;clean;head;test
+11;тунец в собственном соку;тунец в собственном соку;0;clean;head;tune
+12;ребра;ребра;0;clean;head;tune
+13;свинина охлажденная;свинина охлажденная;0;clean;head;tune
+14;чебупицца;чебупицца;0;clean;head;test
+15;киндер;киндер;0;clean;head;test
+16;teos;teos;0;clean;head;test
+17;пиво безалкогольное;пиво безалкогольное;0;clean;head;test
+18;лук;лук;0;clean;head;tune
+19;кола;кола;0;clean;head;test
+20;сметана 15;сметана 15;0;clean;head;tune
+21;куриное филе;куриное филе;0;clean;head;test
+22;горчица;горчица;0;clean;head;tune
+23;набор подарочный;набор подарочный;0;clean;head;tune
+24;баклажаны свежие;баклажаны свежие;0;clean;head;tune
+25;кефир;кефир;0;clean;head;tune
+26;батончики без сахара;батончики без сахара;0;clean;head;tune
+27;блинчики;блинчики;0;clean;head;tune
+28;рулет;рулет;0;clean;head;test
+29;тема;тема;0;clean;head;tune
+30;вишня;вишня;0;clean;head;tune
+31;профитроли;профитроли;0;clean;head;test
+32;пряники;пряники;0;clean;head;test
+33;презервативы;презервативы;0;clean;head;tune
+34;чокопай;чокопай;0;clean;head;tune
+35;горбуша;горбуша;0;clean;head;test
+36;фисташки;фисташки;0;clean;head;test
+37;губки;губки;0;clean;head;tune
+38;сироп для кофе;сироп для кофе;0;clean;head;tune
+39;творог;творог;0;clean;head;tune
+40;смартфон;смартфон;0;clean;head;tune
+41;тюльпаны букет;тюльпаны букет;0;clean;head;tune
+42;наггетсы;наггетсы;0;clean;head;test
+43;грудинка;грудинка;0;clean;head;tune
+44;игрушки для мальчиков;игрушки для мальчиков;0;clean;head;test
+45;детское питание;детское питание;0;clean;head;tune
+46;тирамису;тирамису;0;clean;head;tune
+47;масло оливковое;масло оливковое;0;clean;head;tune
+48;сливки 10%;сливки 10%;0;clean;head;test
+49;кроссовки женские;кроссовки женские;0;clean;head;tune
+50;мыло жидкое для рук;мыло жидкое для рук;0;clean;head;tune
+51;основа для пиццы;основа для пиццы;0;clean;head;tune
+52;подгузники трусики;подгузники трусики;0;clean;head;tune
+53;шоколад без сахара;шоколад без сахара;0;clean;head;tune
+54;кулич;кулич;0;clean;head;test
+55;вермишель;вермишель;0;clean;head;test
+56;ежедневные прокладки;ежедневные прокладки;0;clean;head;test
+57;букет;букет;0;clean;head;tune
+58;миндаль;миндаль;0;clean;head;tune
+59;помидор;помидор;0;clean;head;tune
+60;курица бедро;курица бедро;0;clean;head;tune
+61;творожный сыр;творожный сыр;0;clean;head;tune
+62;разрыхлитель для теста;разрыхлитель для теста;0;clean;head;test
+63;чайник электрический;чайник электрический;0;clean;head;test
+64;бальзамический соус;бальзамический соус;0;clean;head;tune
+65;яблоки свежие;яблоки свежие;0;clean;head;tune
+66;колбаса сырокопченая;колбаса сырокопченая;0;clean;head;tune
+67;морковь свежая;морковь свежая;0;clean;head;tune
+68;шоколадка;шоколадка;0;clean;head;test
+69;черри томаты;черри томаты;0;clean;head;tune
+70;клей;клей;0;clean;head;tune
+71;начос;начос;0;clean;head;tune
+72;чай черный в пакетиках;чай черный в пакетиках;0;clean;head;test
+73;игрушки для детей;игрушки для детей;0;clean;head;test
+74;сок вишневый;сок вишневый;0;clean;head;test
+75;барни;барни;0;clean;head;test
+76;разрыхлитель;разрыхлитель;0;clean;head;tune
+77;вафли;вафли;0;clean;head;tune
+78;камамбер;камамбер;0;clean;head;test
+79;томатная паста;томатная паста;0;clean;head;tune
+80;энергетик;энергетик;0;clean;head;tune
+81;аквалор;аквалор;0;clean;head;test
+82;вареники;вареники;0;clean;head;tune
+83;томат;томат;0;clean;head;tune
+84;пудинг;пудинг;0;clean;head;tune
+85;бекон;бекон;0;clean;head;tune
+86;fleur alpine;fleur alpine;0;clean;head;tune
+87;торты;торты;0;clean;head;tune
+88;компот;компот;0;clean;head;tune
+89;кофе молотый;кофе молотый;0;clean;head;test
+90;кокос;кокос;0;clean;head;tune
+91;блокнот;блокнот;0;clean;head;test
+92;батончики;батончики;0;clean;head;test
+93;яблоко;яблоко;0;clean;head;test
+94;zewa;zewa;0;clean;head;tune
+95;пюре фруктовое;пюре фруктовое;0;clean;head;tune
+96;корм для кошек влажный;корм для кошек влажный;0;clean;head;test
+97;изюм;изюм;0;clean;head;test
+98;том ям;том ям;0;clean;head;tune
+99;греческий йогурт;греческий йогурт;0;clean;head;tune
+100;вода минеральная;вода минеральная;0;clean;head;tune
+101;маслины;маслины;0;clean;head;test
+102;зеленый лук;зеленый лук;0;clean;head;tune
+103;8 марта;8 марта;0;clean;head;test
+104;сладкое;сладкое;0;clean;head;tune
+105;картофель свежий;картофель свежий;0;clean;head;tune
+106;минтай;минтай;0;clean;head;tune
+107;мясо говядина;мясо говядина;0;clean;head;tune
+108;суп;суп;0;clean;head;tune
+109;треска;треска;0;clean;head;tune
+110;чай черный;чай черный;0;clean;head;tune
+111;голень;голень;0;clean;head;test
+112;зелень свежая;зелень свежая;0;clean;head;tune
+113;кекс;кекс;0;clean;head;test
+114;дрожжи;дрожжи;0;clean;head;tune
+115;сливки 33;сливки 33;0;clean;head;test
+116;грецкий орех;грецкий орех;0;clean;head;test
+117;безлактозное;безлактозное;0;clean;head;tune
+118;шоколад горький;шоколад горький;0;clean;head;tune
+119;колбаса вареная;колбаса вареная;0;clean;head;tune
+120;носки мужские;носки мужские;0;clean;head;test
+121;бенто торт;бенто торт;0;clean;head;tune
+122;подушка;подушка;0;clean;head;tune
+123;линзы;линзы;0;clean;head;tune
+124;черри;черри;0;clean;head;test
+125;спагетти;спагетти;0;clean;head;test
+126;базилик свежий;базилик свежий;0;clean;head;tune
+127;тесто слоеное;тесто слоеное;0;clean;head;tune
+128;zero;zero;0;clean;head;tune
+129;грибы шампиньоны;грибы шампиньоны;0;clean;head;tune
+130;замороженные овощи;замороженные овощи;0;clean;head;tune
+131;печенье детское;печенье детское;0;clean;head;tune
+132;гель для стирки;гель для стирки;0;clean;head;tune
+133;мираторг;мираторг;0;clean;head;tune
+134;желе;желе;0;clean;head;test
+135;биолакт детский;биолакт детский;0;clean;head;tune
+136;сыр легкий;сыр легкий;0;clean;head;tune
+137;индилайт;индилайт;0;clean;head;tune
+138;конфеты подарочные;конфеты подарочные;0;clean;head;tune
+139;семга;семга;0;clean;head;test
+140;кабачки свежие;кабачки свежие;0;clean;head;tune
+141;шоколадная паста;шоколадная паста;0;clean;head;tune
+142;майонез слобода;майонез слобода;0;clean;head;tune
+143;оливковое масло;оливковое масло;0;clean;head;test
+144;каша;каша;0;clean;head;tune
+145;стиральный порошок автомат;стиральный порошок автомат;0;clean;head;test
+146;батон нарезной;батон нарезной;0;clean;head;tune
+147;трубочки;трубочки;0;clean;head;tune
+148;кола добрый;кола добрый;0;clean;head;test
+149;филе;филе;0;clean;head;tune
+150;сметана parmalat;сметана parmalat;0;clean;mid;tune
+151;емкость для хранения;емкость для хранения;0;clean;mid;tune
+152;подарок мужчине на день рождения;подарок мужчине на день рождения;0;clean;mid;tune
+153;крабовый;крабовый;0;clean;mid;tune
+154;каша мультизлаковая;каша мультизлаковая;0;clean;mid;tune
+155;секс кукла;секс кукла;0;clean;mid;tune
+156;окрошка набор;окрошка набор;0;clean;mid;test
+157;голени;голени;0;clean;mid;tune
+158;чупа чупс мини;чупа чупс мини;0;clean;mid;test
+159;щетки для уборки;щетки для уборки;0;clean;mid;tune
+160;сыр хохланд;сыр хохланд;0;clean;mid;tune
+161;рулетики из баклажан;рулетики из баклажан;0;clean;mid;tune
+162;iphone 15 pro max;iphone 15 pro max;0;clean;mid;test
+163;салфетки бумажные праздничные;салфетки бумажные праздничные;0;clean;mid;test
+164;альфа липоевая кислота;альфа липоевая кислота;0;clean;mid;tune
+165;роликовые коньки;роликовые коньки;0;clean;mid;tune
+166;йогурт растишка;йогурт растишка;0;clean;mid;tune
+167;ласка для цветного;ласка для цветного;0;clean;mid;tune
+168;маша и медведь;маша и медведь;0;clean;mid;test
+169;ромовая баба;ромовая баба;0;clean;mid;tune
+170;белвита;белвита;0;clean;mid;tune
+171;ветчина для завтрака;ветчина для завтрака;0;clean;mid;tune
+172;детская одежда для новорожденных;детская одежда для новорожденных;0;clean;mid;test
+173;adidas мужское;adidas мужское;0;clean;mid;test
+174;виброцил детский;виброцил детский;0;clean;mid;tune
+175;соус кунжутный;соус кунжутный;0;clean;mid;test
+176;ирис кис кис;ирис кис кис;0;clean;mid;tune
+177;креветки королевские;креветки королевские;0;clean;mid;tune
+178;тыквенные;тыквенные;0;clean;mid;tune
+179;клубника в сиропе;клубника в сиропе;0;clean;mid;test
+180;nuts;nuts;0;clean;mid;test
+181;рулонные шторы день ночь;рулонные шторы день ночь;0;clean;mid;tune
+182;салфетки влажные для новорожденных;салфетки влажные для новорожденных;0;clean;mid;test
+183;детские ватные палочки;детские ватные палочки;0;clean;mid;tune
+184;чай 100пакетиков;чай 100пакетиков;0;clean;mid;tune
+185;питчер;питчер;0;clean;mid;tune
+186;тряпки в рулоне;тряпки в рулоне;0;clean;mid;test
+187;рожки;рожки;0;clean;mid;tune
+188;pro plan для котят;pro plan для котят;0;clean;mid;test
+189;пастилки;пастилки;0;clean;mid;tune
+190;ветчина индилайт;ветчина индилайт;0;clean;mid;test
+191;водонагреватель проточный;водонагреватель проточный;0;clean;mid;tune
+192;постное;постное;0;clean;mid;tune
+193;для чистки труб от засоров;для чистки труб от засоров;0;clean;mid;tune
+194;мельдоний;мельдоний;0;clean;mid;tune
+195;мацони армянский;мацони армянский;0;clean;mid;tune
+196;рыба малосольная;рыба малосольная;0;clean;mid;tune
+197;сухой корм для кошек purina one;сухой корм для кошек purina one;0;clean;mid;tune
+198;сланцы мужские;сланцы мужские;0;clean;mid;test
+199;хлопья для завтрака без сахара;хлопья для завтрака без сахара;0;clean;mid;tune
+200;платье женское вечернее;платье женское вечернее;0;clean;mid;tune
+201;молоки;молоки;0;clean;mid;test
+202;ollin шампунь;ollin шампунь;0;clean;mid;tune
+203;печенье сендвич;печенье сендвич;0;clean;mid;test
+204;столик для ноутбука в кровать;столик для ноутбука в кровать;0;clean;mid;tune
+205;кроватка для новорожденных;кроватка для новорожденных;0;clean;mid;test
+206;коврик для мышки игровые;коврик для мышки игровые;0;clean;mid;test
+207;формы для куличей;формы для куличей;0;clean;mid;tune
+208;обезжиренный йогурт;обезжиренный йогурт;0;clean;mid;test
+209;мужской одежда;мужской одежда;0;clean;mid;tune
+210;шницель;шницель;0;clean;mid;test
+211;освежитель для туалета;освежитель для туалета;0;clean;mid;tune
+212;для стирки кондиционер;для стирки кондиционер;0;clean;mid;tune
+213;пульт для телевизора;пульт для телевизора;0;clean;mid;tune
+214;докторская;докторская;0;clean;mid;tune
+215;максиколд;максиколд;0;clean;mid;tune
+216;носки женские белые;носки женские белые;0;clean;mid;test
+217;погружной блендер;погружной блендер;0;clean;mid;tune
+218;фери для мытья посуды;фери для мытья посуды;0;clean;mid;tune
+219;фурацилин;фурацилин;0;clean;mid;tune
+220;nan optipro 2;nan optipro 2;0;clean;mid;tune
+221;останкино колбаса;останкино колбаса;0;clean;mid;tune
+222;протеиновый пудинг;протеиновый пудинг;0;clean;mid;tune
+223;косметика для макияжа;косметика для макияжа;0;clean;mid;tune
+224;levis;levis;0;clean;mid;tune
+225;женский дезодорант;женский дезодорант;0;clean;mid;tune
+226;сок вишня;сок вишня;0;clean;mid;tune
+227;геркулес деревенский;геркулес деревенский;0;clean;mid;test
+228;пакеты подарочные полиэтиленовый;пакеты подарочные полиэтиленовый;0;clean;mid;tune
+229;пакеты подарочные детские;пакеты подарочные детские;0;clean;mid;tune
+230;холодец говяжий;холодец говяжий;0;clean;mid;test
+231;искусственные цветы;искусственные цветы;0;clean;mid;tune
+232;бублик для волос;бублик для волос;0;clean;mid;tune
+233;молоко цельное питьевое;молоко цельное питьевое;0;clean;mid;test
+234;имбирь с лимоном;имбирь с лимоном;0;clean;mid;tune
+235;творожное зерно в сливках;творожное зерно в сливках;0;clean;mid;tune
+236;печенье злаковое;печенье злаковое;0;clean;mid;tune
+237;унаги соус sen soy;унаги соус sen soy;0;clean;mid;tune
+238;florida корм для кошек;florida корм для кошек;0;clean;mid;tune
+239;протеин whey;протеин whey;0;clean;mid;tune
+240;лимонад калинов;лимонад калинов;0;clean;mid;tune
+241;крабовые палочки снежный краб;крабовые палочки снежный краб;0;clean;mid;test
+242;рыба копченая красная;рыба копченая красная;0;clean;mid;tune
+243;доктор мом мазь;доктор мом мазь;0;clean;mid;tune
+244;олд спайс гель для душа;олд спайс гель для душа;0;clean;mid;test
+245;смесь нутрилон 2;смесь нутрилон 2;0;clean;mid;tune
+246;вкусно и точка еда;вкусно и точка еда;0;clean;mid;tune
+247;упаковка для цветов;упаковка для цветов;0;clean;mid;tune
+248;облепиховое масло;облепиховое масло;0;clean;mid;test
+249;бантик;бантик;0;clean;mid;tune
+250;таблетки для стирки;таблетки для стирки;0;clean;mid;test
+251;орлистат;орлистат;0;clean;mid;tune
+252;каша кабрита;каша кабрита;0;clean;mid;test
+253;кабач;кабач;0;clean;mid;test
+254;la molisana;la molisana;0;clean;mid;test
+255;дюфалак;дюфалак;0;clean;mid;test
+256;смесь нан 1;смесь нан 1;0;clean;mid;tune
+257;омепразол таблетки;омепразол таблетки;0;clean;mid;test
+258;bcaa;bcaa;0;clean;mid;tune
+259;вибратор для клитора;вибратор для клитора;0;clean;mid;tune
+260;силикагелевый наполнитель для кошек;силикагелевый наполнитель для кошек;0;clean;mid;tune
+261;пуси гель для бровей;пуси гель для бровей;0;clean;mid;test
+262;меррис подгузники;меррис подгузники;0;clean;mid;tune
+263;кусачки;кусачки;0;clean;mid;test
+264;груша пюре;груша пюре;0;clean;mid;test
+265;другой хлеб;другой хлеб;0;clean;mid;tune
+266;оладьи;оладьи;0;clean;mid;test
+267;тест на овуляцию;тест на овуляцию;0;clean;mid;test
+268;керлер для ресниц;керлер для ресниц;0;clean;mid;tune
+269;одноразовые тряпки;одноразовые тряпки;0;clean;mid;tune
+270;штаны;штаны;0;clean;mid;tune
+271;биотин;биотин;0;clean;mid;tune
+272;яблоко свежее;яблоко свежее;0;clean;mid;tune
+273;finish для посудомоечной;finish для посудомоечной;0;clean;mid;tune
+274;пельмени озон;пельмени озон;0;clean;mid;tune
+275;каша heinz;каша heinz;0;clean;mid;test
+276;цитрамон п;цитрамон п;0;clean;mid;tune
+277;шапочка для плавания взрослая;шапочка для плавания взрослая;0;clean;mid;test
+278;прокладки котекс;прокладки котекс;0;clean;mid;test
+279;упаковочные пакеты;упаковочные пакеты;0;clean;mid;test
+280;рычал су вода газированная;рычал су вода газированная;0;clean;mid;tune
+281;таурин;таурин;0;clean;mid;tune
+282;чехол для телефона;чехол для телефона;0;clean;mid;tune
+283;органайзер для хранения вещей;органайзер для хранения вещей;0;clean;mid;tune
+284;игрушка для ванной;игрушка для ванной;0;clean;mid;test
+285;стружка;стружка;0;clean;mid;tune
+286;фонарь аккумуляторный;фонарь аккумуляторный;0;clean;mid;tune
+287;говяжий бульон;говяжий бульон;0;clean;mid;tune
+288;конфеты птичье молоко;конфеты птичье молоко;0;clean;mid;tune
+289;колбаса останкино;колбаса останкино;0;clean;mid;test
+290;пакет для мусора;пакет для мусора;0;clean;mid;test
+291;мышь;мышь;0;clean;mid;test
+292;клубника свежая ягоды;клубника свежая ягоды;0;clean;mid;tune
+293;торт безе;торт безе;0;clean;mid;test
+294;нетканые полотенца в рулоне;нетканые полотенца в рулоне;0;clean;mid;tune
+295;гель для стирки mayeri;гель для стирки mayeri;0;clean;tail;test
+296;одноразовые нагрудники;одноразовые нагрудники;0;clean;tail;tune
+297;активити игра настольная для взрослых;активити игра настольная для взрослых;0;clean;tail;tune
+298;ульяновск город;ульяновск город;0;clean;tail;tune
+299;мультиварка 5 литров;мультиварка 5 литров;0;clean;tail;tune
+300;карта памяти micro sd 64gb;карта памяти micro sd 64gb;0;clean;tail;tune
+301;milka с орео;milka с орео;0;clean;tail;test
+302;специи для моркови по корейски;специи для моркови по корейски;0;clean;tail;tune
+303;горбуша русское море;горбуша русское море;0;clean;tail;test
+304;ручки с аниме;ручки с аниме;0;clean;tail;test
+305;чехол для realme 11 4g;чехол для realme 11 4g;0;clean;tail;test
+306;krups капсульная;krups капсульная;0;clean;tail;tune
+307;колхицин таблетки от подагры;колхицин таблетки от подагры;0;clean;tail;tune
+308;redmi note 8 pro;redmi note 8 pro;0;clean;tail;tune
+309;красное платье;красное платье;0;clean;tail;tune
+310;шерсть для валяния;шерсть для валяния;0;clean;tail;tune
+311;попрыгун;попрыгун;0;clean;tail;tune
+312;перцы с сыром;перцы с сыром;0;clean;tail;test
+313;вег чиз;вег чиз;0;clean;tail;test
+314;kalyon;kalyon;0;clean;tail;tune
+315;шашлык баранина;шашлык баранина;0;clean;tail;test
+316;aos средство для мытья посуды;aos средство для мытья посуды;0;clean;tail;tune
+317;люстры светодиодные;люстры светодиодные;0;clean;tail;tune
+318;кешью урбеч;кешью урбеч;0;clean;tail;tune
+319;смартфоны телефоны распродажа 128;смартфоны телефоны распродажа 128;0;clean;tail;tune
+320;лопатки детские для песка;лопатки детские для песка;0;clean;tail;test
+321;йокосан xxl трусики;йокосан xxl трусики;0;clean;tail;tune
+322;адвантан эмульсия;адвантан эмульсия;0;clean;tail;tune
+323;дерматикс гель;дерматикс гель;0;clean;tail;test
+324;постельное белье 1 5 спальное бязь;постельное белье 1 5 спальное бязь;0;clean;tail;test
+325;ветчина йола;ветчина йола;0;clean;tail;tune
+326;северная птицефабрика;северная птицефабрика;0;clean;tail;test
+327;йокосан премиум трусики xl;йокосан премиум трусики xl;0;clean;tail;tune
+328;джинсы женские 54 размер;джинсы женские 54 размер;0;clean;tail;tune
+329;paru pop леденцы 50 штук;paru pop леденцы 50 штук;0;clean;tail;tune
+330;ореховая смесь с цукатами;ореховая смесь с цукатами;0;clean;tail;tune
+331;клеточный сок пихты сибирской;клеточный сок пихты сибирской;0;clean;tail;tune
+332;jardin crema в зернах 1 кг;jardin crema в зернах 1 кг;0;clean;tail;tune
+333;озон fresh кулич;озон fresh кулич;0;clean;tail;test
+334;занавеска для комнаты;занавеска для комнаты;0;clean;tail;tune
+335;сардельки куриные;сардельки куриные;0;clean;tail;test
+336;чай клубника;чай клубника;0;clean;tail;tune
+337;оптинол;оптинол;0;clean;tail;test
+338;арахис в скорлупе жареный;арахис в скорлупе жареный;0;clean;tail;tune
+339;кофе зерновой lavazza;кофе зерновой lavazza;0;clean;tail;tune
+340;бишофит;бишофит;0;clean;tail;test
+341;полет лимоньерки;полет лимоньерки;0;clean;tail;test
+342;ленты для волос;ленты для волос;0;clean;tail;test
+343;семга слабосоленая в вакууме 300;семга слабосоленая в вакууме 300;0;clean;tail;test
+344;матрас надувной для сна с насосом;матрас надувной для сна с насосом;0;clean;tail;test
+345;памперсы трусики 5 меррис ночные;памперсы трусики 5 меррис ночные;0;clean;tail;tune
+346;сеточка для волос;сеточка для волос;0;clean;tail;tune
+347;зубная паста рокс детская;зубная паста рокс детская;0;clean;tail;tune
+348;лимонад крем сода;лимонад крем сода;0;clean;tail;tune
+349;творог 500 гр;творог 500 гр;0;clean;tail;tune
+350;по азиатски;по азиатски;0;clean;tail;tune
+351;грана;грана;0;clean;tail;tune
+352;shoker брауни;shoker брауни;0;clean;tail;test
+353;биты для шуруповертов;биты для шуруповертов;0;clean;tail;tune
+354;магнитная игра;магнитная игра;0;clean;tail;tune
+355;селект плюс полоски;селект плюс полоски;0;clean;tail;test
+356;трусы боксеры женские;трусы боксеры женские;0;clean;tail;test
+357;ополаскиватель abc;ополаскиватель abc;0;clean;tail;test
+358;корм для кошек royal;корм для кошек royal;0;clean;tail;tune
+359;тюнинг ваз 2114;тюнинг ваз 2114;0;clean;tail;tune
+360;белая смородина;белая смородина;0;clean;tail;tune
+361;отслеживание заказа;отслеживание заказа;0;clean;tail;test
+362;термопакет холодильник;термопакет холодильник;0;clean;tail;test
+363;ночные прокладки женские;ночные прокладки женские;0;clean;tail;tune
+364;тахта кровать;тахта кровать;0;clean;tail;test
+365;thinkpad;thinkpad;0;clean;tail;test
+366;комбинезон для собак средних пород;комбинезон для собак средних пород;0;clean;tail;tune
+367;святой источник чай;святой источник чай;0;clean;tail;tune
+368;мазь солкосерил против морщин;мазь солкосерил против морщин;0;clean;tail;test
+369;пеппер доктор;пеппер доктор;0;clean;tail;test
+370;масло подсолнечное растительное;масло подсолнечное растительное;0;clean;tail;tune
+371;гавайская рубашка мужская;гавайская рубашка мужская;0;clean;tail;test
+372;wooster;wooster;0;clean;tail;test
+373;павер bank;павер bank;0;clean;tail;tune
+374;отсадник для рыб;отсадник для рыб;0;clean;tail;test
+375;разнос;разнос;0;clean;tail;tune
+376;для посудомоечной машины ополаскиватель;для посудомоечной машины ополаскиватель;0;clean;tail;test
+377;шарики maltesers;шарики maltesers;0;clean;tail;tune
+378;железо для беременных;железо для беременных;0;clean;tail;tune
+379;пушер;пушер;0;clean;tail;tune
+380;шампунь для волос фруктис женский;шампунь для волос фруктис женский;0;clean;tail;tune
+381;пакеты маленькие полиэтиленовые;пакеты маленькие полиэтиленовые;0;clean;tail;test
+382;туалетное мыло твердое;туалетное мыло твердое;0;clean;tail;test
+383;шампунь синергетик для волос;шампунь синергетик для волос;0;clean;tail;tune
+384;черная кофта женская;черная кофта женская;0;clean;tail;test
+385;оливки гигантские без косточки;оливки гигантские без косточки;0;clean;tail;test
+386;кепкамужская;кепка мужская;1;synthetic;merged_words;test
+387;подарокдевочке;подарок девочке;1;synthetic;merged_words;test
+388;грунтдля растений;грунт для растений;1;synthetic;merged_words;tune
+389;маслобезлактозное;масло безлактозное;1;synthetic;merged_words;test
+390;рафаэллоконфеты;рафаэлло конфеты;1;synthetic;merged_words;test
+391;творогзерненый;творог зерненый;1;synthetic;merged_words;tune
+392;печеньиндейки;печень индейки;1;synthetic;merged_words;tune
+393;для посудомоечноймашины средства;для посудомоечной машины средства;1;synthetic;merged_words;test
+394;виноградсвежий;виноград свежий;1;synthetic;merged_words;test
+395;фрутоняня пюремясное;фрутоняня пюре мясное;1;synthetic;merged_words;tune
+396;печеньемилка;печенье милка;1;synthetic;merged_words;tune
+397;сгущенкабез сахара;сгущенка без сахара;1;synthetic;merged_words;test
+398;гречневаялапша;гречневая лапша;1;synthetic;merged_words;tune
+399;мусорныепакеты;мусорные пакеты;1;synthetic;merged_words;tune
+400;средство для мытьяпосуды;средство для мытья посуды;1;synthetic;merged_words;test
+401;творожокдетский;творожок детский;1;synthetic;merged_words;tune
+402;маслольняное;масло льняное;1;synthetic;merged_words;tune
+403;для посудомоечной машинытаблетки;для посудомоечной машины таблетки;1;synthetic;merged_words;tune
+404;рыбныеконсервы;рыбные консервы;1;synthetic;merged_words;test
+405;диетические продуктыпитания;диетические продукты питания;1;synthetic;merged_words;test
+406;каркадечай;каркаде чай;1;synthetic;merged_words;test
+407;лапша быстрогоприготовления;лапша быстрого приготовления;1;synthetic;merged_words;test
+408;виолаплавленый сыр;виола плавленый сыр;1;synthetic;merged_words;tune
+409;патчи отпрыщей;патчи от прыщей;1;synthetic;merged_words;test
+410;овощнаясмесь;овощная смесь;1;synthetic;merged_words;test
+411;заменительсахара;заменитель сахара;1;synthetic;merged_words;tune
+412;карандашицветные;карандаши цветные;1;synthetic;merged_words;tune
+413;даниловскийхлеб;даниловский хлеб;1;synthetic;merged_words;test
+414;пюремясное;пюре мясное;1;synthetic;merged_words;tune
+415;протеинсывороточный;протеин сывороточный;1;synthetic;merged_words;tune
+416;тесто длячебуреков;тесто для чебуреков;1;synthetic;merged_words;tune
+417;гельдля мытья посуды;гель для мытья посуды;1;synthetic;merged_words;tune
+418;витаминыдля детей;витамины для детей;1;synthetic;merged_words;tune
+419;перецболгарский;перец болгарский;1;synthetic;merged_words;test
+420;печеньебез сахара;печенье без сахара;1;synthetic;merged_words;tune
+421;мики вэй;милки вэй;1;synthetic;missing;tune
+422;кнфитюр;конфитюр;1;synthetic;missing;test
+423;оранайзер;органайзер;1;synthetic;missing;test
+424;бутербрд;бутерброд;1;synthetic;missing;tune
+425;шапура;шампура;1;synthetic;missing;tune
+426;руккол;руккола;1;synthetic;missing;tune
+427;наплнитель;наполнитель;1;synthetic;missing;test
+428;кре чиз;крем чиз;1;synthetic;missing;tune
+429;энргетики;энергетики;1;synthetic;missing;tune
+430;пприка;паприка;1;synthetic;missing;tune
+431;суфл;суфле;1;synthetic;missing;tune
+432;порошк;порошок;1;synthetic;missing;tune
+433;оливи;оливки;1;synthetic;missing;tune
+434;мочлка;мочалка;1;synthetic;missing;tune
+435;сиро;сироп;1;synthetic;missing;test
+436;синупре;синупрет;1;synthetic;missing;tune
+437;млки;мелки;1;synthetic;missing;tune
+438;салатная смес;салатная смесь;1;synthetic;missing;tune
+439;бульон костый;бульон костный;1;synthetic;missing;tune
+440;батарейки мизинчикове;батарейки мизинчиковые;1;synthetic;missing;tune
+441;твороок;творожок;1;synthetic;missing;test
+442;треска фле;треска филе;1;synthetic;missing;tune
+443;гочица дижонская;горчица дижонская;1;synthetic;missing;test
+444;грейпфрт;грейпфрут;1;synthetic;missing;tune
+445;траа для кошек;трава для кошек;1;synthetic;missing;tune
+446;руашка;рубашка;1;synthetic;missing;tune
+447;фламеко;фламенко;1;synthetic;missing;tune
+448;конфеты шоколадные веовые;конфеты шоколадные весовые;1;synthetic;missing;test
+449;персики консервированые;персики консервированные;1;synthetic;missing;tune
+450;беби картофль;беби картофель;1;synthetic;missing;test
+451;массаже;массажер;1;synthetic;missing;tune
+452;жевательны конфеты;жевательные конфеты;1;synthetic;missing;tune
+453;сок детский ябочный;сок детский яблочный;1;synthetic;missing;test
+454;джем махевъ;джем махеевъ;1;synthetic;missing;tune
+455;шурупьоверт;шуруповерт;1;synthetic;extra;tune
+456;маффинчы;маффины;1;synthetic;extra;tune
+457;салфеттки;салфетки;1;synthetic;extra;tune
+458;парприка сладкая молотая;паприка сладкая молотая;1;synthetic;extra;tune
+459;тирет юдля труб;тирет для труб;1;synthetic;extra;tune
+460;отбелииватель для белья;отбеливатель для белья;1;synthetic;extra;tune
+461;лиизобакт;лизобакт;1;synthetic;extra;tune
+462;свеекла;свекла;1;synthetic;extra;tune
+463;абленка;аленка;1;synthetic;extra;tune
+464;чперный чай;черный чай;1;synthetic;extra;tune
+465;шоколадные аконфеты;шоколадные конфеты;1;synthetic;extra;tune
+466;бискквит;бисквит;1;synthetic;extra;tune
+467;карпсулы кофе;капсулы кофе;1;synthetic;extra;tune
+468;брвусника;брусника;1;synthetic;extra;test
+469;тыква замороженнкая;тыква замороженная;1;synthetic;extra;tune
+470;лепеешка;лепешка;1;synthetic;extra;tune
+471;набор ячая;набор чая;1;synthetic;extra;tune
+472;ореегано;орегано;1;synthetic;extra;tune
+473;пеммолюкс;пемолюкс;1;synthetic;extra;test
+474;сиртакии;сиртаки;1;synthetic;extra;test
+475;рыбный соувс;рыбный соус;1;synthetic;extra;test
+476;поддсолнечное масло;подсолнечное масло;1;synthetic;extra;tune
+477;пемолюукс чистящее средство;пемолюкс чистящее средство;1;synthetic;extra;tune
+478;лаваанда;лаванда;1;synthetic;extra;tune
+479;макаронвы детские;макароны детские;1;synthetic;extra;tune
+480;перец свежмий;перец свежий;1;synthetic;extra;tune
+481;лерпешки;лепешки;1;synthetic;extra;tune
+482;зелееный чай;зеленый чай;1;synthetic;extra;tune
+483;каольмар;кальмар;1;synthetic;extra;test
+484;кисломолочный нааиток;кисломолочный напиток;1;synthetic;adjacent_key;tune
+485;морскоц коктейль;морской коктейль;1;synthetic;adjacent_key;tune
+486;сыр сулугвни;сыр сулугуни;1;synthetic;adjacent_key;tune
+487;печенье протеировое;печенье протеиновое;1;synthetic;adjacent_key;tune
+488;топт без сахара;торт без сахара;1;synthetic;adjacent_key;test
+489;колбкса индейка;колбаса индейка;1;synthetic;adjacent_key;test
+490;удон лапшм;удон лапша;1;synthetic;adjacent_key;test
+491;натмхтари лимонад;натахтари лимонад;1;synthetic;adjacent_key;test
+492;сыр наткра;сыр натура;1;synthetic;adjacent_key;tune
+493;канбонара;карбонара;1;synthetic;adjacent_key;tune
+494;скмечки тыквенные;семечки тыквенные;1;synthetic;adjacent_key;test
+495;сгущенка варенач;сгущенка вареная;1;synthetic;adjacent_key;tune
+496;дезодорарт женский;дезодорант женский;1;synthetic;adjacent_key;test
+497;лавровый дист целый сушеный;лавровый лист целый сушеный;1;synthetic;adjacent_key;test
+498;постельноп белье евро;постельное белье евро;1;synthetic;adjacent_key;tune
+499;люстра пртолочная;люстра потолочная;1;synthetic;adjacent_key;tune
+500;блендеп;блендер;1;synthetic;adjacent_key;tune
+501;смекиа;смекта;1;synthetic;adjacent_key;test
+502;прокладки пжедневные;прокладки ежедневные;1;synthetic;adjacent_key;tune
+503;фильтн для воды;фильтр для воды;1;synthetic;adjacent_key;tune
+504;голубикм свежая;голубика свежая;1;synthetic;adjacent_key;tune
+505;маттас;матрас;1;synthetic;adjacent_key;tune
+506;дижончкая горчица;дижонская горчица;1;synthetic;adjacent_key;tune
+507;багет хлею;багет хлеб;1;synthetic;adjacent_key;tune
+508;коробка для переездм;коробка для переезда;1;synthetic;adjacent_key;test
+509;набор космеиики;набор косметики;1;synthetic;adjacent_key;test
+510;тгматы черри;томаты черри;1;synthetic;adjacent_key;tune
+511;начос чипсц;начос чипсы;1;synthetic;adjacent_key;tune
+512;запеквнка;запеканка;1;synthetic;adjacent_key;tune
+513;фонапь;фонарь;1;synthetic;adjacent_key;tune
+514;пельмеги вкусвилл;пельмени вкусвилл;1;synthetic;adjacent_key;tune
+515;паштет егорьнвский;паштет егорьевский;1;synthetic;adjacent_key;test
+516;семечаи очищенные;семечки очищенные;1;synthetic;adjacent_key;tune
+517;паста ореховаф;паста ореховая;1;synthetic;adjacent_key;tune
+518;сыо кусок;сыр кусок;1;synthetic;adjacent_key;tune
+519;каперчы;каперсы;1;synthetic;adjacent_key;test
+520;мьроженое ведро;мороженое ведро;1;synthetic;adjacent_key;tune
+521;куриное филе орудки;куриное филе грудки;1;synthetic;adjacent_key;tune
+522;мораовка свежая;морковка свежая;1;synthetic;adjacent_key;test
+523;шраны женские;штаны женские;1;synthetic;adjacent_key;tune
+524;булойка;булочка;1;synthetic;far_key;test
+525;капли рля глаз;капли для глаз;1;synthetic;far_key;test
+526;лайм свепий;лайм свежий;1;synthetic;far_key;tune
+527;похарок для девочки;подарок для девочки;1;synthetic;far_key;tune
+528;горбуша консечвы;горбуша консервы;1;synthetic;far_key;tune
+529;пироненое;пироженое;1;synthetic;far_key;tune
+530;корешская еда;корейская еда;1;synthetic;far_key;tune
+531;перчатки для уборкщ;перчатки для уборки;1;synthetic;far_key;tune
+532;аквафор фильтх для воды;аквафор фильтр для воды;1;synthetic;far_key;tune
+533;сыр сливочнжй творожный;сыр сливочный творожный;1;synthetic;far_key;tune
+534;бепантещ;бепантен;1;synthetic;far_key;tune
+535;полезные сладостх;полезные сладости;1;synthetic;far_key;tune
+536;мирнторг стейк;мираторг стейк;1;synthetic;far_key;tune
+537;буматные полотенца;бумажные полотенца;1;synthetic;far_key;tune
+538;джисны;джинсы;1;synthetic;transpose;test
+539;буартта;буратта;1;synthetic;transpose;tune
+540;пищевой красиетль;пищевой краситель;1;synthetic;transpose;tune
+541;хлеб с отрбуями;хлеб с отрубями;1;synthetic;transpose;tune
+542;тампоны женскеи;тампоны женские;1;synthetic;transpose;tune
+543;крсаный октябрь;красный октябрь;1;synthetic;transpose;test
+544;десетр без сахара;десерт без сахара;1;synthetic;transpose;tune
+545;сковордока;сковородка;1;synthetic;transpose;tune
+546;лаваш цельонзерновой;лаваш цельнозерновой;1;synthetic;transpose;test
+547;трусы жнеские;трусы женские;1;synthetic;transpose;tune
+548;брусничынй соус;брусничный соус;1;synthetic;transpose;tune
+549;батраейки ааа;батарейки ааа;1;synthetic;transpose;test
+550;пенка дял волос;пенка для волос;1;synthetic;transpose;test
+551;творог мягикй;творог мягкий;1;synthetic;transpose;tune
+552;спцеии и приправы;специи и приправы;1;synthetic;transpose;tune
+553;антижир для укхни;антижир для кухни;1;synthetic;transpose;tune
+554;пчеень трески;печень трески;1;synthetic;transpose;tune
+555;ложки одноразвоые;ложки одноразовые;1;synthetic;transpose;tune
+556;гринфлид;гринфилд;1;synthetic;transpose;tune
+557;пюре картофеьлное;пюре картофельное;1;synthetic;transpose;tune
+558;мешки для мусоар;мешки для мусора;1;synthetic;transpose;tune
+559;шлнаг для душа;шланг для душа;1;synthetic;transpose;test
+560;мясные делкиатесы;мясные деликатесы;1;synthetic;transpose;test
+561;хлбецы;хлебцы;1;synthetic;transpose;tune
+562;изотоинк;изотоник;1;synthetic;transpose;tune
+563;порстыня;простыня;1;synthetic;transpose;tune
+564;краска для волос прфоессиональная;краска для волос профессиональная;1;synthetic;transpose;test
+565;корижк;коржик;1;synthetic;transpose;tune
+566;хлопяь;хлопья;1;synthetic;transpose;tune
+567;фртуо няни;фруто няни;1;synthetic;transpose;test
+568;кето пордукты;кето продукты;1;synthetic;transpose;tune
+569;солгмка воленая;соломка соленая;1;synthetic;two_errors;test
+570;сок ааннаовый;сок ананасовый;1;synthetic;two_errors;tune
+571;мачстурюатор для мужчин;мастурбатор для мужчин;1;synthetic;two_errors;tune
+572;каши жикик детские;каши жидкие детские;1;synthetic;two_errors;test
+573;тортильф лепншка;тортилья лепешка;1;synthetic;two_errors;test
+574;пакеит для запкания;пакет для запекания;1;synthetic;two_errors;tune
+575;для почудомоечонй машины;для посудомоечной машины;1;synthetic;two_errors;tune
+576;спртивное ритание;спортивное питание;1;synthetic;two_errors;tune
+577;маскатпонпе сыр;маскарпоне сыр;1;synthetic;two_errors;test
+578;крахмкл кукурцзный;крахмал кукурузный;1;synthetic;two_errors;test
+579;чаф листовоой черный;чай листовой черный;1;synthetic;two_errors;test
+580;голеь для душа;гель для душа;1;synthetic;two_errors;tune
+581;фетуыни;фетучини;1;synthetic;two_errors;test
+582;кофе  капсулазх;кофе в капсулах;1;synthetic;two_errors;tune
+583;кофе зеррово;кофе зерновой;1;synthetic;two_errors;test
+584;наггетыс куориные;наггетсы куриные;1;synthetic;two_errors;tune
+585;одноаазовая посуда;одноразовая посуда;1;synthetic;two_errors;test
+586;черногодовка лимонпд;черноголовка лимонад;1;synthetic;two_errors;tune
+587;рексонв дезодорант женскиф;рексона дезодорант женский;1;synthetic;two_errors;tune
+588;доместос дял унитаа;доместос для унитаза;1;synthetic;two_errors;tune
+589;сковородв для индукционнй плиты;сковорода для индукционной плиты;1;synthetic;two_errors;tune
+590;соь морскпая;соль морская;1;synthetic;two_errors;tune
+591;куреца;курица;1;synthetic;phonetic;tune
+592;оващи;овощи;1;synthetic;phonetic;test
+593;чошка;чашка;1;synthetic;phonetic;test
+594;щовель;щавель;1;synthetic;phonetic;tune
+595;геркулес традиционый;геркулес традиционный;1;synthetic;phonetic;tune
+596;гречка местраль;гречка мистраль;1;synthetic;phonetic;tune
+597;мармелодки;мармеладки;1;synthetic;phonetic;tune
+598;кофе в зирнах;кофе в зернах;1;synthetic;phonetic;test
+599;плотье для девочки;платье для девочки;1;synthetic;phonetic;tune
+600;хлибцы ржаные;хлебцы ржаные;1;synthetic;phonetic;test
+601;тирка для овощей;терка для овощей;1;synthetic;phonetic;tune
+602;отруби авсяные;отруби овсяные;1;synthetic;phonetic;tune
+603;сырнике;сырники;1;synthetic;phonetic;tune
+604;сок лимана;сок лимона;1;synthetic;phonetic;tune
+605;ромошка;ромашка;1;synthetic;phonetic;tune
+606;тетрать;тетрадь;1;synthetic;phonetic;tune
+607;крассовки мужские;кроссовки мужские;1;synthetic;phonetic;tune
+608;жедкое мыло;жидкое мыло;1;synthetic;phonetic;tune
+609;журнол;журнал;1;synthetic;phonetic;tune
+610;фрикадельки тетские;фрикадельки детские;1;synthetic;phonetic;tune
+611;проклатки ночные;прокладки ночные;1;synthetic;phonetic;test
+612;веганскии продукты;веганские продукты;1;synthetic;phonetic;tune
+613;органайзер тля косметики;органайзер для косметики;1;synthetic;phonetic;tune
+614;хларгексидин;хлоргексидин;1;synthetic;phonetic;tune
+615;карта азон;карта озон;1;synthetic;phonetic;tune
+616;светельник;светильник;1;synthetic;phonetic;tune
+617;постныи продукты питания;постные продукты питания;1;synthetic;phonetic;tune
+618;ушастый нянь порошак;ушастый нянь порошок;1;synthetic;phonetic;tune
+619;мороженое протииновое;мороженое протеиновое;1;synthetic;phonetic;tune
+620;помило;помело;1;synthetic;phonetic;tune
+621;корм для кошек сухой роял конин;корм для кошек сухой роял канин;1;synthetic;phonetic;tune
+622;корм для щенкав;корм для щенков;1;synthetic;phonetic;test
+623;байкол вода;байкал вода;1;synthetic;phonetic;tune
+624;броколи замороженные;брокколи замороженные;1;synthetic;phonetic;tune
+625;вореники с картофелем;вареники с картофелем;1;synthetic;phonetic;tune
+626;вклатыши для груди;вкладыши для груди;1;synthetic;phonetic;tune
+627;яплоки голден;яблоки голден;1;synthetic;phonetic;tune
+628;розмарен свежий;розмарин свежий;1;synthetic;phonetic;tune
+629;греческей;греческий;1;synthetic;phonetic;tune
+630;нурофин;нурофен;1;synthetic;phonetic;tune
+631;горчичный саус;горчичный соус;1;synthetic;phonetic;tune
+632;вегетарианские прадукты;вегетарианские продукты;1;synthetic;phonetic;tune
+633;саус сырный;соус сырный;1;synthetic;phonetic;test
+634;мистроль;мистраль;1;synthetic;phonetic;test
+635;hjcn,ba;ростбиф;1;synthetic;layout;tune
+636;gbrybr;пикник;1;synthetic;layout;tune
+637;lkz cj,fr kfrjvcndj;для собак лакомство;1;synthetic;layout;tune
+638;rfkbyjd hjlybxjr;калинов родничок;1;synthetic;layout;tune
+639;"vfyuj pfvjhj;tyyjt";манго замороженное;1;synthetic;layout;tune
+640;lkz cegf;для супа;1;synthetic;layout;test
+641;csnjtljd;сытоедов;1;synthetic;layout;tune
+642;ghjdfycrbt nhfds ghbghfdf;прованские травы приправа;1;synthetic;layout;tune
+643;"aherns cdt;bt";фрукты свежие;1;synthetic;layout;test
+644;crfkrf;скалка;1;synthetic;layout;test
+645;rfif ltncrfz ,tpvjkjxyfz;каша детская безмолочная;1;synthetic;layout;tune
+646;"cshybrb pfvjhj;tyyst";сырники замороженные;1;synthetic;layout;tune
+647;"jdjoyfz cvtcm pfvjhj;tyyfz";овощная смесь замороженная;1;synthetic;layout;tune
+648;gg ckfljcnb ,tp cf[fhf;пп сладости без сахара;1;synthetic;layout;tune
+649;,fnfhtqrb gfkmxbrjdst;батарейки пальчиковые;1;synthetic;layout;tune
+650;rhfcrf lkz ,hjdtq;краска для бровей;1;synthetic;layout;test
+651;csh xtxbk;сыр чечил;1;synthetic;layout;test
+652;xbgcs ktqc;чипсы лейс;1;synthetic;layout;tune
+653;cfls ghbljymz;сады придонья;1;synthetic;layout;tune
+654;",h.rb ;tycrbt";брюки женские;1;synthetic;layout;test
+655;rfywtkzhbz;канцелярия;1;synthetic;layout;tune
+656;lkz vsnmz gjcels;для мытья посуды;1;synthetic;layout;test
+657;"rjhjdrf bp rjhtyjdrb vjhj;tyjt";коровка из кореновки мороженое;1;synthetic;layout;test
+658;cvtcbntkm lkz re[yb;смеситель для кухни;1;synthetic;layout;tune
+659;"dkf;yst cfkatnrb";влажные салфетки;1;synthetic;layout;tune
+660;djcrjdst gjkjcrb;восковые полоски;1;synthetic;layout;test
+661;rjhv lkz cj,fr;корм для собак;1;synthetic;layout;tune
+662;nbr nfr;тик так;1;synthetic;layout;test
+663;gthxfnrb ybnhbkjdst;перчатки нитриловые;1;synthetic;layout;tune
+664;cjcbcrb rehbyst;сосиски куриные;1;synthetic;layout;test
+665;ceirb ghjcnst;сушки простые;1;synthetic;layout;tune
+666;lfvgkbyub;дамплинги;1;synthetic;layout;tune
+667;lthtdtycrbt kfrjvcndf lkz cj,fr;деревенские лакомства для собак;1;synthetic;layout;tune
+668;nbvmzy;тимьян;1;synthetic;layout;tune
+669;jkbdrb ,tp rjcnjxtr;оливки без косточек;1;synthetic;layout;tune
+670;rhfcrf lkz djkjc;краска для волос;1;synthetic;layout;tune
+671;kerjirj;лукошко;1;synthetic;layout;tune
+672;cf[fhyfz gelhf;сахарная пудра;1;synthetic;layout;test
+673;[fxfgehb;хачапури;1;synthetic;layout;tune
+674;ntcn yf ,thtvtyyjcnm;тест на беременность;1;synthetic;layout;tune
+675;май онез;майонез;1;synthetic;split_word;tune
+676;фисташкова я паста;фисташковая паста;1;synthetic;split_word;test
+677;ананасы консервирова нные;ананасы консервированные;1;synthetic;split_word;test
+678;тона льный крем для лица;тональный крем для лица;1;synthetic;split_word;tune
+679;молоко коко совое;молоко кокосовое;1;synthetic;split_word;tune
+680;подушка ортопедичес кая для сна;подушка ортопедическая для сна;1;synthetic;split_word;tune
+681;бан аны;бананы;1;synthetic;split_word;tune
+682;гра дусник;градусник;1;synthetic;split_word;tune
+683;пакеты дл я мусора;пакеты для мусора;1;synthetic;split_word;tune
+684;печенье топлено е молоко;печенье топленое молоко;1;synthetic;split_word;tune
+685;спарж а свежая;спаржа свежая;1;synthetic;split_word;tune
+686;тап очки;тапочки;1;synthetic;split_word;tune
+687;фасоль в томатном со усе;фасоль в томатном соусе;1;synthetic;split_word;tune
+688;раха т лукум;рахат лукум;1;synthetic;split_word;test
+689;голени кур иные;голени куриные;1;synthetic;split_word;tune
+690;котл ета;котлета;1;synthetic;split_word;tune
+691;тарталетки дл я икры;тарталетки для икры;1;synthetic;split_word;tune
+692;микрофи бра;микрофибра;1;synthetic;split_word;test
+693;тво рожный;творожный;1;synthetic;split_word;tune
+694;хлеб нарез ной;хлеб нарезной;1;synthetic;split_word;test
+695;курина я грудка филе;куриная грудка филе;1;synthetic;split_word;test
+696;робот мойщик о кон;робот мойщик окон;1;synthetic;split_word;test
+697;велос ипед;велосипед;1;synthetic;split_word;test
+698;посудомоечные т аблетки;посудомоечные таблетки;1;synthetic;split_word;tune
+699;дивaн;диван;1;synthetic;mixed_alphabet;tune
+700;мaкадамия;макадамия;1;synthetic;mixed_alphabet;tune
+701;фуpацилин таблетки;фурацилин таблетки;1;synthetic;mixed_alphabet;tune
+702;бaзилик свежий зеленый;базилик свежий зеленый;1;synthetic;mixed_alphabet;test
+703;черный хлeб;черный хлеб;1;synthetic;mixed_alphabet;test
+704;пуcтышка;пустышка;1;synthetic;mixed_alphabet;tune
+705;пшено крупa;пшено крупа;1;synthetic;mixed_alphabet;test
+706;мелaтонин;мелатонин;1;synthetic;mixed_alphabet;tune
+707;раскраскa;раскраска;1;synthetic;mixed_alphabet;tune
+708;мaтча;матча;1;synthetic;mixed_alphabet;tune
+709;к чaю;к чаю;1;synthetic;mixed_alphabet;tune
+710;сумкa;сумка;1;synthetic;mixed_alphabet;tune
+711;клей мoмент;клей момент;1;synthetic;mixed_alphabet;test
+712;маcка для сна;маска для сна;1;synthetic;mixed_alphabet;tune
+713;мохитo;мохито;1;synthetic;mixed_alphabet;tune
+714;стаканы одноразовые,;стаканы одноразовые;0;synthetic;normalization;tune
+715;СУХОЙ ШАМПУНЬ;сухой шампунь;0;synthetic;normalization;tune
+716;  форма   для   выпечки ;форма для выпечки;0;synthetic;normalization;tune
+717;для девочек.;для девочек;0;synthetic;normalization;tune
+718;сосиски молочные.;сосиски молочные;0;synthetic;normalization;tune
+719;  творог   зернистый ;творог зернистый;0;synthetic;normalization;tune
+720;НОЖНИЦЫ;ножницы;0;synthetic;normalization;tune
+721;макароны шебекинские.;макароны шебекинские;0;synthetic;normalization;tune
+722;агуша молоко.;агуша молоко;0;synthetic;normalization;tune
+723;упаковочная бумага.;упаковочная бумага;0;synthetic;normalization;tune
+724;бородинский хлеб.;бородинский хлеб;0;synthetic;normalization;test
+725;термокружка.;термокружка;0;synthetic;normalization;tune
+726;подгузники для новорожденных,;подгузники для новорожденных;0;synthetic;normalization;test
+727;МОЛОКО БЕЗЛАКТОЗНОЕ;молоко безлактозное;0;synthetic;normalization;test
+728;epica;epica;0;clean;brand;tune
+729;nemoloko;nemoloko;0;clean;brand;tune
+730;splat;splat;0;clean;brand;test
+731;вкусвилл;вкусвилл;0;clean;brand;tune
+732;простоквашино;простоквашино;0;clean;brand;tune
+733;агуша;агуша;0;clean;brand;test
+734;чудо;чудо;0;clean;brand;tune
+735;фрутоняня;фрутоняня;0;clean;brand;test
+736;добрый;добрый;0;clean;brand;test
+737;савушкин;савушкин;0;clean;brand;tune
+738;экомилк;экомилк;0;clean;brand;test
+739;активиа;активиа;0;clean;brand;tune
+740;даниссимо;даниссимо;0;clean;brand;test
+741;royal canin;royal canin;0;clean;brand;tune
+742;whiskas;whiskas;0;clean;brand;tune
+743;lays;lays|лейс;0;clean;brand;tune
+744;pepsi;pepsi|пепси;0;clean;brand;test
+745;coca cola;coca cola;0;clean;brand;tune
+746;milka;milka;0;clean;brand;tune
+747;nutella;nutella;0;clean;brand;test
+748;сок добрый;сок добрый;0;clean;trap;test
+749;сыр косичка;сыр косичка;0;clean;trap;tune
+750;кола без сахара;кола без сахара;0;clean;trap;tune
+751;молоко 3.2;молоко 3.2;0;clean;trap;tune
+752;вода 5 л;вода 5 л;0;clean;trap;tune
+753;яйца с0;яйца с0;0;clean;trap;tune
+754;бзмж творог;бзмж творог;0;clean;trap;tune
+755;пп печенье;пп печенье;0;clean;trap;tune
+756;сыр халлуми;сыр халлуми;0;clean;trap;tune
+757;киноа;киноа;0;clean;trap;test
+758;булгур;булгур;0;clean;trap;test
+759;чиа;чиа;0;clean;trap;test
+760;мисо;мисо;0;clean;trap;tune
+761;кимчи;кимчи;0;clean;trap;tune
+762;тофу;тофу;0;clean;trap;tune
+763;моти;моти;0;clean;trap;test
+764;удон;удон;0;clean;trap;test
+765;айран;айран;0;clean;trap;test
+766;тан;тан;0;clean;trap;tune
+767;мацони;мацони;0;clean;trap;test
+768;узшсф;epica;1;synthetic;layout_brand;tune
+769;туьщдщлщ;nemoloko;1;synthetic;layout_brand;tune
+770;ыздфе;splat;1;synthetic;layout_brand;test
+771;кщнфд сфтшт;royal canin;1;synthetic;layout_brand;tune
+772;цршылфы;whiskas;1;synthetic;layout_brand;tune
+773;дфны;lays|лейс;1;synthetic;layout_brand;tune
+774;зузыш;pepsi|пепси;1;synthetic;layout_brand;test
+775;сщсф сщдф;coca cola;1;synthetic;layout_brand;tune
+776;ьшдлф;milka;1;synthetic;layout_brand;tune
+777;тгеуддф;nutella;1;synthetic;layout_brand;test
+778;moloko;молоко;1;synthetic;translit;test
+779;kefir;кефир;1;synthetic;translit;tune
+780;tvorog;творог;1;synthetic;translit;tune
+781;sosiski;сосиски;1;synthetic;translit;test
+782;grechka;гречка;1;synthetic;translit;test
+783;рисовая мука клейкач;рисовая мука клейкая;1;real;typo;tune
+784;ряденкв;ряженка;1;real;typo;tune
+785;zarins;zarina;1;real;typo;tune
+786;пи цца;пицца;1;real;spaces;tune
+787;творожная масаа;творожная масса;1;real;typo;test
+788;чулки чернык;чулки черные;1;real;typo;test
+789;варш;фарш;1;real;typo;tune
+790;яййа;яйца;1;real;typo;tune
+791;бринза;брынза;1;real;typo;tune
+792;ланчбоксы для елы;ланч боксы для еды;1;real;typo;tune
+793;егурт;йогурт;1;real;typo;tune
+794;rjat;кофе;1;real;layout;test
+795;конкер;крекер;1;real;typo;tune
+796;батарейкии2016;батарейки 2016;1;real;typo;tune
+797;каркаже;каркаде;1;real;typo;tune
+798;сврникт;сырники;1;real;typo;tune
+799;макароня;макароны;1;real;typo;tune
+800;оастворитель;растворитель;1;real;typo;tune
+801;печнья;печенья;1;real;typo;tune
+802;яйцос0;яйцо с0;1;real;spaces;tune
+803;приправа для гаглыка;приправа для шашлыка;1;real;typo;tune
+804;много аишни;много вишни;1;real;typo;test
+805;светодиодная оента;светодиодная лента;1;real;typo;tune
+806;колясочки;коляски;1;real;typo;tune
+807;макапины;макароны;1;real;typo;tune
+808;пелигри;педигри;1;real;typo;tune
+809;гуляг;гуляш;1;real;typo;tune
+810;харибт;харибо;1;real;typo;tune
+811;кесы;кексы;1;real;typo;test
+812;бомпер женский;бомбер женский;1;real;typo;tune
+813;спсечки;семечки;1;real;typo;tune
+814;том чм;том ям;1;real;typo;tune
+815;джинсовая курткк;джинсовая куртка;1;real;typo;tune
+816;фасолль;фасоль;1;real;typo;tune
+817;средствл для снятия макияжа с глаз;средство для снятия макияжа с глаз;1;real;typo;tune
+818;сметане;сметана;1;real;typo;tune
+819;агуща;агуша;1;real;typo;test
+820;бе з глютена;без глютена;1;real;spaces;test
+821;пельмент;пельмени;1;real;typo;test
+822;плавленый чыр;плавленый сыр;1;real;typo;tune
+823;фаош;фарш;1;real;typo;tune
+824;шаабра;швабра;1;real;typo;tune
+825;улук зеленый;лук зеленый;1;real;typo;tune
+826;хадяль;халяль;1;real;typo;tune
+827;детские крижки;детские книжки;1;real;typo;tune
+828;сэмолоко;молоко;1;real;typo;test
+829;перц;перец;1;real;typo;tune
+830;джеи без сахара;джем без сахара;1;real;typo;test
+831;для взрослый;для взрослых;1;real;typo;test
+832;багеи;багет;1;real;typo;tune
+833;пудингgrand;пудинг grand;1;real;spaces;tune
+834;горяица;горчица;1;real;typo;tune
+835;дисть салата;листья салата;1;real;typo;test
+836;двухсторонний ц скотч;двухсторонний скотч;1;real;typo;tune
+837;алон;алое;1;real;typo;tune
+838;слвива;слива;1;real;typo;test
+839;пожарок;подарок;1;real;typo;tune
+840;линзы 3,75;линзы -3,75;1;real;typo;test
+841;снект;снеки;1;real;typo;test
+842;кеск;кекс;1;real;typo;test
+843;сосики;сосиски;1;real;typo;test
+844;пмстолет с пулями;пистолет с пулями;1;real;typo;tune
+845;играшка для собак;игрушка для собак;1;real;typo;test
+846;ветчинк;ветчина;1;real;typo;tune
+847;клей по деркву;клей по дереву;1;real;typo;tune
+848;фруктоняня;фрутоняня;1;real;typo;test
+849;руоет;рулет;1;real;typo;test
+850;сили;чили;1;real;typo;tune
+851;бигоанч;бигланч;1;real;typo;tune
+852;айгурт;йогурт;1;real;typo;tune
+853;котлеты черкизлвл;котлеты черкизово;1;real;typo;tune
+854;прмидоры;помидоры;1;real;typo;test
+855;косичкк;косичка;1;real;typo;tune
+856;без глютееа;без глютена;1;real;typo;test
+857;крем дл пук;крем для рук;1;real;typo;tune
+858;лагмае;лагман;1;real;typo;tune
+859;платьеженское;платье женское;1;real;spaces;test
+860;основа для пицуа;основа для пиццы;1;real;typo;tune
+861;брюкиспортивные джоггеры женские;брюки спортивные джоггеры женские;1;real;spaces;test
+862;вили;чили;1;real;typo;tune
+863;плавленныйсыо;плавленный сыр;1;real;typo;tune
+864;свр кочичка;сыр косичка;1;real;typo;tune
+865;ылншка;флешка;1;real;typo;tune
+866;мажи ель;мажитель;1;real;typo;test
+867;лапга;лапша;1;real;typo;tune
+868;пирок;пирог;1;real;typo;tune
+869;сердески;сердечки;1;real;typo;test
+870;hbc;рис;1;real;layout;tune
+871;санго;манго;1;real;typo;tune
+872;наполнитеб;наполнитель;1;real;typo;test
+873;ск виноградный;сок виноградный;1;real;typo;tune
+874;напиткт;напитки;1;real;typo;tune
+875;цветы искуственные;цветы искусственные;1;real;typo;tune
+876;сайонкз;майонез;1;real;typo;tune
+877;казинау;казинак;1;real;typo;tune
+878;котлеты овощное;котлеты овощные;1;real;typo;tune
+879;конвертк;конвертик;1;real;typo;tune
+880;сосика;сосиски;1;real;typo;test
+881;смеиена;сметана;1;real;typo;tune
+882;мак конлитерский;мак кондитерский;1;real;typo;tune
+883;аанилин;ванилин;1;real;typo;test
+884;рыба трсека;рыба треска;1;real;typo;tune
+885;багкт;багет;1;real;typo;tune
+886;акварели;акварель;1;real;typo;tune
+887;соус для пицы;соус для пиццы;1;real;typo;test
+888;аспирахтор;аспиратор;1;real;typo;tune
+889;для горло;для горла;1;real;typo;tune
+890;гоенки;гренки;1;real;typo;tune
+891;чудо ьворожок;чудо творожок;1;real;typo;test
+892;вода 5 лл;вода 5л;1;real;typo;tune
+893;сырое творожный;сырок творожный;1;real;typo;tune
+894;рженке;ряженка;1;real;typo;tune
+895;корм для собу;корм для собак;1;real;typo;tune
+896;сладкая ягодк;сладкая ягода;1;real;typo;tune
+897;кинда;кинза;1;real;typo;tune
+898;йогрут питьевой манго;йогурт питьевой манго;1;real;typo;tune
+899;кулич твородный;кулич творожный;1;real;typo;tune
+900;большой киндрер;большой киндер;1;real;typo;tune
+901;гель для сирк;гель для стирки;1;real;typo;tune
+902;морлжено;мороженое;1;real;typo;test
+903;безлактознре;безлактозный;1;real;typo;tune
+904;немолокл;немолоко;1;real;typo;tune
+905;свежий хокб;свежий хлеб;1;real;typo;tune
+906;мороженноетбез сахара;мороженное без сахара;1;real;typo;tune
+907;кросовки мужские;кроссовки мужские;1;real;typo;tune
+908;слк 200мл;сок 200мл;1;real;typo;tune
+909;сухой корм для когек;сухой корм для кошек;1;real;typo;tune
+910;купуата;капуста;1;real;typo;tune
+911;талерка;тарелка;1;real;typo;test
+912;бульмент;бульмени;1;real;typo;tune
+913;молочная реска молоко;молочная речка молоко;1;real;typo;test
+914;свивки;сливки;1;real;typo;tune
+915;мочплка;мочалка;1;real;typo;tune
+916;копченное;копченое;1;real;typo;tune
+917;коврик для мыши большой;коврик для мышки большой;1;real;typo;test
+918;бальен;бульон;1;real;typo;tune
+919;состка;сосиска;1;real;typo;tune
+920;vbirf;мишка;1;real;layout;test
+921;айрае;айран;1;real;typo;test
+922;ризинки;резинки;1;real;typo;tune
+923;морковка сини;морковка мини;1;real;typo;tune
+924;марковные;морковные;1;real;typo;tune
+925;вареная кобаска;вареная колбаса;1;real;typo;test
+926;мираторн;мираторг;1;real;typo;tune
+927;с оль;соль;1;real;spaces;test
+928;сай листовой;чай листовой;1;real;typo;tune
+929;инергетик;энергетик;1;real;typo;tune
+930;смесь для блиннв;смесь для блинов;1;real;typo;tune
+931;мороженле;мороженое;1;real;typo;test
+932;шокод;шоколад;1;real;typo;tune
+933;ткрафлю;терафлю;1;real;typo;test
+934;мырковая масса;сырковая масса;1;real;typo;tune
+935;фарж;фарш;1;real;typo;tune
+936;aqva minerale;aqua minerale;1;real;typo;tune
+937;печенье дивотные;печенье животные;1;real;typo;test
+938;зубная раста;зубная паста;1;real;typo;tune
+939;beeffree;befree;1;real;typo;tune
+940;круосан;круассан;1;real;typo;tune
+941;доя унитаза;для унитаза;1;real;typo;tune
+942;вырещка;вырезка;1;real;typo;tune
+943;kot kat;kit kat;1;real;typo;test
+944;женское платте;женское платье;1;real;typo;test
+945;kunder;kinder;1;real;typo;tune
+946;горчицу;горчица;1;real;typo;tune
+947;ijrjkfl ,tksq;шоколад белый;1;real;layout;tune
+948;frambini;frambini;0;clean;brand;tune
+949;parmalat;parmalat;0;clean;brand;tune
+950;hochland;hochland;0;clean;brand;test
+951;barilla;barilla;0;clean;brand;tune
+952;bonduelle;bonduelle;0;clean;brand;test
+953;lavazza;lavazza;0;clean;brand;tune
+954;greenfield;greenfield;0;clean;brand;tune
+955;persil;persil;0;clean;brand;test
+956;duracell;duracell;0;clean;brand;tune
+957;ritter sport;ritter sport;0;clean;brand;test
+958;хумус;хумус;0;clean;trap;tune
+959;гуакамоле;гуакамоле;0;clean;trap;test
+960;страчателла;страчателла;0;clean;trap;tune
+961;матча;матча;0;clean;trap;test
+962;эдамаме;эдамаме;0;clean;trap;tune
+963;молоко 3.2%;молоко 3.2%;0;clean;head;tune
+964;яйца с1;яйца с1;0;clean;head;test
+965;масло сливочное 82.5%;масло сливочное 82.5%;0;clean;head;tune
+966;куриное филе охлажденное;куриное филе охлажденное;0;clean;head;test
+967;йогурт греческий натуральный;йогурт греческий натуральный;0;clean;mid;tune
+968;креветки королевские очищенные;креветки королевские очищенные;0;clean;mid;test
+969;хлебцы рисовые хрустящие;хлебцы рисовые хрустящие;0;clean;mid;tune
+970;сироп кленовый натуральный;сироп кленовый натуральный;0;clean;tail;tune
+971;масло авокадо нерафинированное;масло авокадо нерафинированное;0;clean;tail;test
+972;паста арахисовая без сахара;паста арахисовая без сахара;0;clean;tail;tune
+973;smetana;сметана;1;synthetic;translit;tune
+974;hleb;хлеб;1;synthetic;translit;test
+975;yabloki;яблоки;1;synthetic;translit;tune
+976;jogurt;йогурт;1;synthetic;translit;test
+977;kartofel;картофель;1;synthetic;translit;tune
+978;дфмфяяф;lavazza;1;synthetic;layout_brand;tune
+979;ифкшддф;barilla;1;synthetic;layout_brand;test
+980;зфкьфдфе;parmalat;1;synthetic;layout_brand;tune
+981;рщсрдфтв;hochland;1;synthetic;layout_brand;test
+982;зукышд;persil;1;synthetic;layout_brand;tune
+983;мошоко;молоко;1;synthetic;far_key;tune
+984;сыр ромсийский;сыр российский;1;synthetic;far_key;test
+985;шампигьоны;шампиньоны;1;synthetic;far_key;tune
+986;клубничнфй йогурт;клубничный йогурт;1;synthetic;far_key;test
+987;мoлоко 2.5%;молоко 2.5%;1;synthetic;mixed_alphabet;tune
+988;cметана 15%;сметана 15%;1;synthetic;mixed_alphabet;test
+989;бaтон нарезной;батон нарезной;1;synthetic;mixed_alphabet;tune
+990;ТВОРОГ   5%;творог 5%;0;synthetic;normalization;tune
+991;яблоки сезонные,;яблоки сезонные;0;synthetic;normalization;test
+992;шоко лад молочный;шоколад молочный;1;synthetic;split_word;tune
+993;кар тофель молодой;картофель молодой;1;synthetic;split_word;test
+994;мароженое плобмир;мороженое пломбир;1;synthetic;two_errors;tune
+995;мандарыны слвдкие;мандарины сладкие;1;synthetic;two_errors;test
+996;сырроссийский;сыр российский;1;real;spaces;tune
+997;сокдобрый;сок добрый;1;real;spaces;test
+998;хлеббородинский;хлеб бородинский;1;real;spaces;tune
+999;vjkjrj;молоко;1;real;layout;tune
+1000;ndjhju;творог;1;real;layout;test
