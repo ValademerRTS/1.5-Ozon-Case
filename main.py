@@ -46,19 +46,18 @@ VOCAB_SIZE = len(DICTIONARY) or 1
 MAX_EDIT_DIST = 2
 
 # Веса для взвешенного Дамерау-Левенштейна
-W_PHONETIC = 0.35       # о <-> а, е <-> и
-W_NEIGHBOR = 0.55       # соседняя клавиша на ЙЦУКЕН
+W_PHONETIC = 0.35  # о <-> а, е <-> и
+W_NEIGHBOR = 0.55  # соседняя клавиша на ЙЦУКЕН
 W_TRANSPOSITION = 0.75  # перестановка соседних букв
-W_BASE = 1.0            # вставка, удаление, далёкая клавиша
+W_BASE = 1.0  # вставка, удаление, далёкая клавиша
 
 # Коэффициенты Noisy Channel: Score(c) = log P(c) - LAMBDA * dist + BETA * bigram
-LAMBDA = 3.2
-BETA = 0.6
+LAMBDA = 4.5
+BETA = 1.2
 
 # Пороги 3 зон уверенности (Delta = Score(c*) - Score(q))
-T_AUTO = 2.5
+T_AUTO = 2.0
 T_SUGGEST = 0.8
-
 
 # ==========================================
 # ЭТАП 1. ПРЕПРОЦЕССИНГ, РАСКЛАДКА И ZERO-HARM
@@ -74,11 +73,29 @@ QWERTY_TO_RU = str.maketrans(
     "йцукенгшщзхъфывапролджэячсмитьбю",
 )
 
+RU_TO_QWERTY = str.maketrans(
+    "йцукенгшщзхъфывапролджэячсмитьбю",
+    "qwertyuiop[]asdfghjkl;'zxcvbnm,.",
+)
+
+TRANSLIT_DIGRAPHS = [
+    ("shch", "щ"), ("sch", "щ"), ("yo", "е"), ("jo", "йо"),
+    ("zh", "ж"), ("kh", "х"), ("ts", "ц"), ("ch", "ч"),
+    ("sh", "ш"), ("yu", "ю"), ("ju", "ю"), ("ya", "я"), ("ja", "я"),
+]
+
+TRANSLIT_CHARS = str.maketrans({
+    "a": "а", "b": "б", "v": "в", "g": "г", "d": "д", "e": "е",
+    "z": "з", "i": "и", "j": "й", "k": "к", "l": "л", "m": "м",
+    "n": "н", "o": "о", "p": "п", "r": "р", "s": "с", "t": "т",
+    "u": "у", "f": "ф", "h": "х", "c": "ц", "y": "ы", "w": "в",
+})
+
 
 def normalize_query(text: str) -> list[str]:
-    """Нижний регистр, ё -> е, чистка пунктуации и смешанных алфавитов."""
+    """Нижний регистр, ё -> е, сохранение %, чистка пунктуации и смешанных алфавитов."""
     text = text.lower().replace("ё", "е")
-    text = re.sub(r"[^\w\s\[\];',.-]", " ", text)
+    text = re.sub(r"[^\w\s\[\];',.%-]", " ", text)
     tokens = text.split()
 
     cleaned = []
@@ -87,17 +104,37 @@ def normalize_query(text: str) -> list[str]:
         has_lat = bool(re.search(r"[a-z]", tok))
         if has_cyr and has_lat:
             tok = tok.translate(MIXED_LATIN_TO_CYR)
-        cleaned.append(tok)
+        # Убираем хвостовую пунктуацию у кириллических слов (но оставляем для QWERTY)
+        if has_cyr:
+            tok = tok.strip(".,;[]'")
+        if tok:
+            cleaned.append(tok)
     return cleaned
 
 
 def fix_layout(word: str) -> str | None:
-    """QWERTY -> ЙЦУКЕН, если слово целиком на латинице и не в Whitelist."""
+    """QWERTY -> ЙЦУКЕН и обратная ЙЦУКЕН -> QWERTY (для брендов)."""
     if re.fullmatch(r"[a-z\[\];',.]+", word):
         converted = word.translate(QWERTY_TO_RU)
         if converted != word:
             return converted
+    elif re.fullmatch(r"[а-я]+", word):
+        converted = word.translate(RU_TO_QWERTY)
+        if converted != word and (converted in WHITELIST or converted in DICTIONARY):
+            return converted
     return None
+
+
+def translit_to_ru(word: str) -> str | None:
+    """Общая транслитерация латиницы в кириллицу (moloko -> молоко, jogurt -> йогурт)."""
+    if not re.fullmatch(r"[a-z]+", word):
+        return None
+    if word in TRANSLIT_MAP:
+        return TRANSLIT_MAP[word]
+    res = word
+    for lat, cyr in TRANSLIT_DIGRAPHS:
+        res = res.replace(lat, cyr)
+    return res.translate(TRANSLIT_CHARS)
 
 
 # ==========================================
@@ -150,39 +187,34 @@ def build_phonetic_index(dictionary: dict) -> dict[str, set[str]]:
     return index
 
 
+PREPOSITIONS_2 = {"от", "до", "на", "по", "из", "за", "со", "во"}
+
+
 def viterbi_segment(word: str, dictionary: dict) -> list[str] | None:
-    """Разбиение слипшихся слов (сырроссийский -> ['сыр', 'российский'])."""
+    """Разбиение слипшихся русских слов на 2 части (от 3 букв или 2-буквенный предлог слева)."""
     n = len(word)
-    if n < 5 or word in dictionary:
+    if n < 5 or word in dictionary or not re.fullmatch(r"[а-я]+", word):
         return None
 
-    # dp[i] = (лучший log_prob, индекс предыдущего разреза)
-    dp = [(-1e18, -1)] * (n + 1)
-    dp[0] = (0.0, 0)
+    best_score = -1e18
+    best_split = None
 
-    for i in range(1, n + 1):
-        for j in range(max(0, i - 20), i):
-            part = word[j:i]
-            if len(part) >= 2 and part in dictionary:
-                prob = math.log((dictionary[part] + 1) / (TOTAL_FREQ + VOCAB_SIZE))
-                if dp[j][0] + prob > dp[i][0]:
-                    dp[i] = (dp[j][0] + prob, j)
+    for i in range(2, n - 2):
+        left, right = word[:i], word[i:]
+        if (len(left) >= 3 or left in PREPOSITIONS_2) and left in dictionary and right in dictionary:
+            score = (
+                    math.log((dictionary[left] + 1) / (TOTAL_FREQ + VOCAB_SIZE))
+                    + math.log((dictionary[right] + 1) / (TOTAL_FREQ + VOCAB_SIZE))
+            )
+            if score > best_score:
+                best_score = score
+                best_split = [left, right]
 
-    if dp[n][1] == -1:
-        return None
-
-    parts = []
-    idx = n
-    while idx > 0:
-        prev = dp[idx][1]
-        parts.append(word[prev:idx])
-        idx = prev
-    parts.reverse()
-    return parts if len(parts) > 1 else None
+    return best_split
 
 
 def merge_split_tokens(tokens: list[str], dictionary: dict) -> tuple[list[str], list[dict]]:
-    """Склейка ошибочно разорванных слов (мол око -> молоко)."""
+    """Склейка ошибочно разорванных слов (мол око -> молоко), без склейки цифр."""
     if len(tokens) < 2:
         return tokens, []
 
@@ -191,13 +223,16 @@ def merge_split_tokens(tokens: list[str], dictionary: dict) -> tuple[list[str], 
     i = 0
     while i < len(tokens):
         if i + 1 < len(tokens):
-            combined = tokens[i] + tokens[i + 1]
-            # Склеиваем, если оба куска не частые слова, а склейка есть в словаре
-            if combined in dictionary and (tokens[i] not in dictionary or tokens[i + 1] not in dictionary):
-                merged.append(combined)
-                merge_notes.append({"from": f"{tokens[i]} {tokens[i+1]}", "to": combined})
-                i += 2
-                continue
+            t1, t2 = tokens[i], tokens[i + 1]
+            # Не склеиваем числа (8 марта, iphone 15)
+            if not any(ch.isdigit() for ch in t1) and not any(ch.isdigit() for ch in t2):
+                combined = t1 + t2
+                if combined in dictionary and (
+                        t1 not in dictionary or t2 not in dictionary or len(t1) == 1 or len(t2) == 1):
+                    merged.append(combined)
+                    merge_notes.append({"from": f"{t1} {t2}", "to": combined})
+                    i += 2
+                    continue
         merged.append(tokens[i])
         i += 1
     return merged, merge_notes
@@ -205,7 +240,6 @@ def merge_split_tokens(tokens: list[str], dictionary: dict) -> tuple[list[str], 
 
 DELETES_INDEX = build_symspell_index(DICTIONARY, MAX_EDIT_DIST)
 PHONETIC_INDEX = build_phonetic_index(DICTIONARY)
-
 
 # ==========================================
 # ЭТАП 3. ВЗВЕШЕННЫЙ СКОРИНГ (NOISY CHANNEL)
@@ -314,7 +348,25 @@ def process_token(word: str, prev_word: str | None) -> dict:
             "delta": 0.0, "candidates": [],
         }
 
-    # 2. Точное частотное совпадение в словаре -> ранний выход O(1)
+    # 1.5. Числа и проценты -> ранний выход O(1)
+    if re.fullmatch(r"[\d.,%-]+", word):
+        return {
+            "input": word, "output": word, "decision": "KEEP",
+            "reason": "Число/процент",
+            "delta": 0.0, "candidates": [],
+        }
+
+    # 1.8. Транслит для латиницы (до проверки DICTIONARY, т.к. moloko/grechka могут быть в логах)
+    tr = translit_to_ru(word)
+    if tr and tr in DICTIONARY and DICTIONARY[tr] > DICTIONARY.get(word, 0) * 10:
+        return {
+            "input": word, "output": tr, "decision": "AUTO_FIX",
+            "reason": "Транслитерация (кириллица в >10x частотнее)",
+            "delta": 9.9,
+            "candidates": [score_candidate(word, tr, prev_word, "translit")],
+        }
+
+    # 2. Точное совпадение в словаре -> ранний выход O(1)
     if word in DICTIONARY:
         return {
             "input": word, "output": word, "decision": "KEEP",
@@ -323,7 +375,72 @@ def process_token(word: str, prev_word: str | None) -> dict:
             "candidates": [score_candidate(word, word, prev_word, "exact")],
         }
 
-    # 3. Сегментация слипшихся слов (Витерби)
+    # 3. Сбор кандидатов в общую корзину
+    basket: dict[str, str] = {}
+
+    # 3a. Раскладка (QWERTY <-> ЙЦУКЕН)
+    fixed_layout = fix_layout(word)
+    if fixed_layout:
+        if fixed_layout in DICTIONARY or fixed_layout in WHITELIST:
+            basket[fixed_layout] = "layout"
+        else:
+            for d in [fixed_layout] + list(generate_deletes(fixed_layout, 1)):
+                for cand in DELETES_INDEX.get(d, set()):
+                    basket.setdefault(cand, "layout+symspell")
+
+    # 3b. SymSpell и Фонетика — только для кириллицы от 3 букв (не ломаем латинские бренды типа wooster)
+    if len(word) >= 3 and re.fullmatch(r"[а-я-]+", word):
+        variants = [word] + list(generate_deletes(word, MAX_EDIT_DIST))
+        for v in variants:
+            if v in DICTIONARY:
+                basket.setdefault(v, "symspell")
+            for cand in DELETES_INDEX.get(v, set()):
+                basket.setdefault(cand, "symspell")
+
+        pkey = phonetic_key(word)
+        for cand in PHONETIC_INDEX.get(pkey, set()):
+            basket.setdefault(cand, "phonetic")
+
+    # 3c. SymSpell (для коротких слов <= 2 букв не запускаем, чтобы не ломать предлоги)
+    if len(word) >= 3:
+        variants = [word] + list(generate_deletes(word, MAX_EDIT_DIST))
+        for v in variants:
+            if v in DICTIONARY:
+                basket.setdefault(v, "symspell")
+            for cand in DELETES_INDEX.get(v, set()):
+                basket.setdefault(cand, "symspell")
+
+    # 3d. Фонетический индекс
+    if len(word) >= 3:
+        pkey = phonetic_key(word)
+        for cand in PHONETIC_INDEX.get(pkey, set()):
+            basket.setdefault(cand, "phonetic")
+
+    # 4. Единый скоринг Noisy Channel
+    evaluated = []
+    orig_score = 0.0
+    if basket:
+        orig_score = score_candidate(word, word, prev_word, "original")["score"]
+        evaluated = [
+            score_candidate(word, cand, prev_word, src)
+            for cand, src in basket.items()
+        ]
+        evaluated = [c for c in evaluated if c["w_dist"] <= MAX_EDIT_DIST + 0.25]
+        evaluated.sort(key=lambda x: x["score"], reverse=True)
+
+    # 4.5. Если нашли уверенную опечатку в 1 правку — берём сразу
+    if evaluated:
+        best = evaluated[0]
+        delta = round(best["score"] - orig_score, 3)
+        if delta > T_AUTO and best["w_dist"] <= 1.0:
+            best["selected"] = True
+            return {
+                "input": word, "output": best["term"], "decision": "AUTO_FIX",
+                "reason": f"Δ = {delta} > T_auto ({T_AUTO}), w_dist <= 1.0",
+                "delta": delta, "candidates": evaluated[:5],
+            }
+
+    # 5. Сегментация Витерби (если нет близкой опечатки в 1 правку)
     seg = viterbi_segment(word, DICTIONARY)
     if seg:
         joined = " ".join(seg)
@@ -331,95 +448,56 @@ def process_token(word: str, prev_word: str | None) -> dict:
             "input": word, "output": joined, "decision": "AUTO_FIX",
             "reason": "Сегментация Витерби (слипшиеся слова)",
             "delta": 9.9,
-            "candidates": [{"term": joined, "source": "viterbi", "w_dist": 0.5, "freq": sum(DICTIONARY[p] for p in seg), "log_p": 0, "bigram": 0, "score": 0, "selected": True}],
+            "candidates": [
+                {"term": joined, "source": "viterbi", "w_dist": 0.5, "freq": sum(DICTIONARY[p] for p in seg),
+                 "log_p": 0, "bigram": 0, "score": 0, "selected": True}],
         }
 
-    # 4. Сбор кандидатов в общую корзину (source_map хранит, кто нашёл кандидата)
-    basket: dict[str, str] = {}
+    # 6. Иначе принимаем d=2 кандидата в AUTO_FIX или SUGGEST
+    if evaluated:
+        best = evaluated[0]
+        delta = round(best["score"] - orig_score, 3)
+        if delta > T_AUTO:
+            best["selected"] = True
+            return {
+                "input": word, "output": best["term"], "decision": "AUTO_FIX",
+                "reason": f"Δ = {delta} > T_auto ({T_AUTO})",
+                "delta": delta, "candidates": evaluated[:5],
+            }
+        if delta > T_SUGGEST:
+            best["selected"] = True
+            return {
+                "input": word, "output": best["term"], "decision": "SUGGEST",
+                "reason": f"T_suggest ({T_SUGGEST}) < Δ = {delta} ≤ T_auto ({T_AUTO})",
+                "delta": delta, "candidates": evaluated[:5],
+            }
 
-    # 4a. Раскладка QWERTY -> ЙЦУКЕН
-    fixed_layout = fix_layout(word)
-    if fixed_layout:
-        if fixed_layout in DICTIONARY:
-            basket[fixed_layout] = "layout"
-        else:
-            # Если в раскладке ещё и опечатка — прогоним через SymSpell
-            for d in [fixed_layout] + list(generate_deletes(fixed_layout, 1)):
-                for cand in DELETES_INDEX.get(d, set()):
-                    basket.setdefault(cand, "layout+symspell")
-
-    # 4b. Транслит
-    if word in TRANSLIT_MAP and TRANSLIT_MAP[word] in DICTIONARY:
-        basket[TRANSLIT_MAP[word]] = "translit"
-
-    # 4c. SymSpell (d <= 2)
-    variants = [word] + list(generate_deletes(word, MAX_EDIT_DIST))
-    for v in variants:
-        if v in DICTIONARY:
-            basket.setdefault(v, "symspell")
-        for cand in DELETES_INDEX.get(v, set()):
-            basket.setdefault(cand, "symspell")
-
-    # 4d. Фонетический индекс
-    pkey = phonetic_key(word)
-    for cand in PHONETIC_INDEX.get(pkey, set()):
-        basket.setdefault(cand, "phonetic")
-
-    if not basket:
         return {
             "input": word, "output": word, "decision": "KEEP",
-            "reason": "Кандидаты не найдены",
-            "delta": 0.0, "candidates": [],
+            "reason": "Кандидаты не прошли порог",
+            "delta": 0.0, "candidates": evaluated[:5],
         }
-
-    # 5. Единый скоринг Noisy Channel
-    orig_score = score_candidate(word, word, prev_word, "original")["score"]
-    evaluated = [
-        score_candidate(word, cand, prev_word, src)
-        for cand, src in basket.items()
-    ]
-    # Отсеиваем слишком далёких кандидатов (кроме раскладки/транслита)
-    evaluated = [c for c in evaluated if c["w_dist"] <= MAX_EDIT_DIST + 0.25]
-    evaluated.sort(key=lambda x: x["score"], reverse=True)
-
-    if not evaluated:
-        return {
-            "input": word, "output": word, "decision": "KEEP",
-            "reason": "Все кандидаты отсеяны по дистанции",
-            "delta": 0.0, "candidates": [],
-        }
-
-    best = evaluated[0]
-    delta = round(best["score"] - orig_score, 3)
-
-    # 6. Три зоны принятия решения
-    if delta > T_AUTO:
-        decision = "AUTO_FIX"
-        best["selected"] = True
-        output = best["term"]
-        reason = f"Δ = {delta} > T_auto ({T_AUTO})"
-    elif delta > T_SUGGEST:
-        decision = "SUGGEST"
-        best["selected"] = True
-        output = best["term"]
-        reason = f"T_suggest ({T_SUGGEST}) < Δ = {delta} ≤ T_auto ({T_AUTO})"
-    else:
-        decision = "KEEP"
-        output = word
-        reason = f"Δ = {delta} ≤ T_suggest ({T_SUGGEST})"
 
     return {
-        "input": word,
-        "output": output,
-        "decision": decision,
-        "reason": reason,
-        "delta": delta,
-        "candidates": evaluated[:5],
+        "input": word, "output": word, "decision": "KEEP",
+        "reason": "Кандидаты не прошли порог",
+        "delta": 0.0, "candidates": evaluated[:5],
     }
 
 
 def run_pipeline(raw_query: str) -> dict:
     tokens = normalize_query(raw_query)
+
+    if len(tokens) >= 2 and all(re.fullmatch(r"[a-z\[\];',.]+", t) for t in tokens):
+        ru_tokens = [t.translate(QWERTY_TO_RU) for t in tokens]
+        if all(rt in DICTIONARY for rt in ru_tokens):
+            return {
+                "decision": "AUTO_FIX",
+                "corrected": " ".join(ru_tokens),
+                "trace": [{"input": t, "output": rt, "decision": "AUTO_FIX", "reason": "Раскладка всего запроса",
+                           "delta": 9.9, "candidates": []} for t, rt in zip(tokens, ru_tokens)],
+            }
+
     if not tokens:
         return {"decision": "KEEP", "corrected": "", "trace": []}
 
@@ -494,6 +572,7 @@ def search(payload: dict):
         "trace": result["trace"],
         "products": matched,
     }
+
 
 @app.get("/", response_class=HTMLResponse)
 def ozon_page():
