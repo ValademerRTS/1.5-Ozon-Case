@@ -91,20 +91,22 @@ TRANSLIT_CHARS = str.maketrans({
     "u": "у", "f": "ф", "h": "х", "c": "ц", "y": "ы", "w": "в",
 })
 
-
 def normalize_query(text: str) -> list[str]:
-    """Нижний регистр, ё -> е, сохранение %, чистка пунктуации и смешанных алфавитов."""
+    """Нижний регистр, ё -> е, сохранение % и /, расклейка кириллицы+латиницы."""
     text = text.lower().replace("ё", "е")
-    text = re.sub(r"[^\w\s\[\];',.%-]", " ", text)
-    tokens = text.split()
+    text = re.sub(r"[^\w\s\[\];',.%/-]", " ", text)
 
+    # Расклеиваем склейки вида соединительusb, kinderяйцо, oldызшсу (латиница >= 2 букв)
+    text = re.sub(r"([а-я])([a-z]{2,})", r"\1 \2", text)
+    text = re.sub(r"([a-z]{2,})([а-я])", r"\1 \2", text)
+
+    tokens = text.split()
     cleaned = []
     for tok in tokens:
         has_cyr = bool(re.search(r"[а-я]", tok))
         has_lat = bool(re.search(r"[a-z]", tok))
         if has_cyr and has_lat:
             tok = tok.translate(MIXED_LATIN_TO_CYR)
-        # Убираем хвостовую пунктуацию у кириллических слов (но оставляем для QWERTY)
         if has_cyr:
             tok = tok.strip(".,;[]'")
         if tok:
@@ -114,6 +116,10 @@ def normalize_query(text: str) -> list[str]:
 
 def fix_layout(word: str) -> str | None:
     """QWERTY -> ЙЦУКЕН и обратная ЙЦУКЕН -> QWERTY (для брендов)."""
+    if "-" in word and re.fullmatch(r"[a-z\[\];',.-]+", word):
+        parts = [p.translate(QWERTY_TO_RU) for p in word.split("-") if p]
+        if len(parts) >= 2 and all(p in DICTIONARY for p in parts):
+            return " ".join(parts)
     if re.fullmatch(r"[a-z\[\];',.]+", word):
         converted = word.translate(QWERTY_TO_RU)
         if converted != word:
@@ -187,34 +193,44 @@ def build_phonetic_index(dictionary: dict) -> dict[str, set[str]]:
     return index
 
 
-PREPOSITIONS_2 = {"от", "до", "на", "по", "из", "за", "со", "во"}
+PREPOSITIONS_2 = {"от", "до", "на", "по", "из", "за", "со", "во", "для", "без", "под", "над", "при"}
 
 
 def viterbi_segment(word: str, dictionary: dict) -> list[str] | None:
-    """Разбиение слипшихся русских слов на 2 части (от 3 букв или 2-буквенный предлог слева)."""
+    """DP-разбиение слипшихся русских слов на 2–3 части."""
     n = len(word)
     if n < 5 or word in dictionary or not re.fullmatch(r"[а-я]+", word):
         return None
 
-    best_score = -1e18
-    best_split = None
+    dp = [(-1e18, -1, 0)] * (n + 1)
+    dp[0] = (0.0, 0, 0)
 
-    for i in range(2, n - 2):
-        left, right = word[:i], word[i:]
-        if (len(left) >= 3 or left in PREPOSITIONS_2) and left in dictionary and right in dictionary:
-            score = (
-                    math.log((dictionary[left] + 1) / (TOTAL_FREQ + VOCAB_SIZE))
-                    + math.log((dictionary[right] + 1) / (TOTAL_FREQ + VOCAB_SIZE))
-            )
-            if score > best_score:
-                best_score = score
-                best_split = [left, right]
+    for i in range(1, n + 1):
+        for j in range(max(0, i - 20), i):
+            if dp[j][1] == -1 or dp[j][2] >= 3:
+                continue
+            part = word[j:i]
+            if (len(part) >= 3 or part in PREPOSITIONS_2) and part in dictionary:
+                prob = math.log((dictionary[part] + 1) / (TOTAL_FREQ + VOCAB_SIZE))
+                cand_score = dp[j][0] + prob
+                if cand_score > dp[i][0]:
+                    dp[i] = (cand_score, j, dp[j][2] + 1)
 
-    return best_split
+    if dp[n][1] == -1 or dp[n][2] < 2:
+        return None
+
+    parts = []
+    idx = n
+    while idx > 0:
+        prev = dp[idx][1]
+        parts.append(word[prev:idx])
+        idx = prev
+    parts.reverse()
+    return parts
 
 
 def merge_split_tokens(tokens: list[str], dictionary: dict) -> tuple[list[str], list[dict]]:
-    """Склейка ошибочно разорванных слов (мол око -> молоко), без склейки цифр."""
+    """Склейка разорванных и составных слов (море продукты -> морепродукты)."""
     if len(tokens) < 2:
         return tokens, []
 
@@ -224,11 +240,18 @@ def merge_split_tokens(tokens: list[str], dictionary: dict) -> tuple[list[str], 
     while i < len(tokens):
         if i + 1 < len(tokens):
             t1, t2 = tokens[i], tokens[i + 1]
-            # Не склеиваем числа (8 марта, iphone 15)
             if not any(ch.isdigit() for ch in t1) and not any(ch.isdigit() for ch in t2):
                 combined = t1 + t2
                 if combined in dictionary and (
-                        t1 not in dictionary or t2 not in dictionary or len(t1) == 1 or len(t2) == 1):
+                    t1 not in dictionary
+                    or t2 not in dictionary
+                    or len(t1) == 1
+                    or len(t2) == 1
+                    or (
+                        re.fullmatch(r"[а-я]+", combined)
+                        and dictionary[combined] > min(dictionary[t1], dictionary[t2])
+                    )
+                ):
                     merged.append(combined)
                     merge_notes.append({"from": f"{t1} {t2}", "to": combined})
                     i += 2
@@ -335,6 +358,76 @@ def score_candidate(query_word: str, cand: str, prev_word: str | None, source: s
     }
 
 
+def fuzzy_viterbi_segment(word: str, dictionary: dict) -> list[str] | None:
+    """Разбиение слипшихся слов, где в одной из половин 1 опечатка (водадетскпя -> вода детская)."""
+    n = len(word)
+    if n < 7 or word in dictionary or not re.fullmatch(r"[а-я]+", word):
+        return None
+
+    best_score = -1e18
+    best_pair = None
+
+    for i in range(2, n - 2):
+        left, right = word[:i], word[i:]
+        # Вариант А: левая часть в словаре, правая — с 1 опечаткой
+        if (len(left) >= 3 or left in PREPOSITIONS_2) and left in dictionary and len(right) >= 4:
+            cands = set(DELETES_INDEX.get(right, set()))
+            for d in generate_deletes(right, 1):
+                if d in dictionary:
+                    cands.add(d)
+                cands.update(DELETES_INDEX.get(d, set()))
+            for c in cands:
+                if weighted_damerau_levenshtein(right, c) <= 1.0:
+                    sc = math.log(dictionary[left] + 1) + math.log(dictionary[c] + 1)
+                    if sc > best_score:
+                        best_score = sc
+                        best_pair = [left, c]
+
+        # Вариант Б: правая часть в словаре, левая — с 1 опечаткой
+        if len(right) >= 3 and right in dictionary and len(left) >= 4:
+            cands = set(DELETES_INDEX.get(left, set()))
+            for d in generate_deletes(left, 1):
+                if d in dictionary:
+                    cands.add(d)
+                cands.update(DELETES_INDEX.get(d, set()))
+            for c in cands:
+                if weighted_damerau_levenshtein(left, c) <= 1.0:
+                    sc = math.log(dictionary[c] + 1) + math.log(dictionary[right] + 1)
+                    if sc > best_score:
+                        best_score = sc
+                        best_pair = [c, right]
+
+    return best_pair
+
+
+def build_prefix2_index(dictionary: dict) -> dict[str, list[str]]:
+    idx = defaultdict(list)
+    for w in dictionary:
+        if len(w) >= 6 and re.fullmatch(r"[а-я]+", w):
+            idx[w[:2]].append(w)
+    for k in idx:
+        idx[k].sort(key=lambda w: dictionary[w], reverse=True)
+    return idx
+
+
+def is_subsequence(short: str, long: str) -> bool:
+    it = iter(long)
+    return all(ch in it for ch in short)
+
+
+def find_missing_letters_candidate(word: str) -> str | None:
+    if len(word) < 5 or not re.fullmatch(r"[а-я]+", word):
+        return None
+    for cand in PREFIX2_INDEX.get(word[:2], []):
+        diff = len(cand) - len(word)
+        if 1 <= diff <= 3 and cand[-1] == word[-1] and is_subsequence(word, cand):
+            return cand
+    return None
+
+
+PREFIX2_INDEX = build_prefix2_index(DICTIONARY)
+
+
 # ==========================================
 # ЭТАП 4. ОРКЕСТРАТОР ПАЙПЛАЙНА + 3 ЗОНЫ
 # ==========================================
@@ -348,23 +441,24 @@ def process_token(word: str, prev_word: str | None) -> dict:
             "delta": 0.0, "candidates": [],
         }
 
-    # 1.5. Числа и проценты -> ранний выход O(1)
-    if re.fullmatch(r"[\d.,%-]+", word):
+    # 1.5. Числа, проценты и дроби (10%, 1/2, 1.5) -> ранний выход O(1)
+    if re.fullmatch(r"[\d.,%/-]+", word):
         return {
             "input": word, "output": word, "decision": "KEEP",
             "reason": "Число/процент",
             "delta": 0.0, "candidates": [],
         }
 
-    # 1.8. Транслит для латиницы (до проверки DICTIONARY, т.к. moloko/grechka могут быть в логах)
-    tr = translit_to_ru(word)
-    if tr and tr in DICTIONARY and DICTIONARY[tr] > DICTIONARY.get(word, 0) * 10:
-        return {
-            "input": word, "output": tr, "decision": "AUTO_FIX",
-            "reason": "Транслитерация (кириллица в >10x частотнее)",
-            "delta": 9.9,
-            "candidates": [score_candidate(word, tr, prev_word, "translit")],
-        }
+    # 1.8. Транслит только для неизвестной латиницы (не ломаем nachos, fito forma)
+    if word not in DICTIONARY and word not in WHITELIST:
+        tr = translit_to_ru(word)
+        if tr and tr in DICTIONARY and DICTIONARY[tr] > 50:
+            return {
+                "input": word, "output": tr, "decision": "AUTO_FIX",
+                "reason": "Транслитерация",
+                "delta": 9.9,
+                "candidates": [score_candidate(word, tr, prev_word, "translit")],
+            }
 
     # 2. Точное совпадение в словаре -> ранний выход O(1)
     if word in DICTIONARY:
@@ -381,6 +475,11 @@ def process_token(word: str, prev_word: str | None) -> dict:
     # 3a. Раскладка (QWERTY <-> ЙЦУКЕН)
     fixed_layout = fix_layout(word)
     if fixed_layout:
+        if " " in fixed_layout:
+            return {
+                "input": word, "output": fixed_layout, "decision": "AUTO_FIX",
+                "reason": "Раскладка с дефисом", "delta": 9.9, "candidates": [],
+            }
         if fixed_layout in DICTIONARY or fixed_layout in WHITELIST:
             basket[fixed_layout] = "layout"
         else:
@@ -453,7 +552,7 @@ def process_token(word: str, prev_word: str | None) -> dict:
                  "log_p": 0, "bigram": 0, "score": 0, "selected": True}],
         }
 
-    # 6. Иначе принимаем d=2 кандидата в AUTO_FIX или SUGGEST
+    # 6. Принимаем d=2 кандидата в AUTO_FIX
     if evaluated:
         best = evaluated[0]
         delta = round(best["score"] - orig_score, 3)
@@ -464,6 +563,21 @@ def process_token(word: str, prev_word: str | None) -> dict:
                 "reason": f"Δ = {delta} > T_auto ({T_AUTO})",
                 "delta": delta, "candidates": evaluated[:5],
             }
+
+    # 6.2. Фолбэк для пропущенных 2–3 букв (грейпфт -> грейпфрут, скорода -> сковорода)
+    sub_cand = find_missing_letters_candidate(word)
+    if sub_cand:
+        return {
+            "input": word, "output": sub_cand, "decision": "AUTO_FIX",
+            "reason": "Восстановление пропущенных букв (subsequence)",
+            "delta": 5.0,
+            "candidates": [score_candidate(word, sub_cand, prev_word, "missing_letters")],
+        }
+
+    # 6.5. Иначе SUGGEST, если прошёл нижний порог
+    if evaluated:
+        best = evaluated[0]
+        delta = round(best["score"] - orig_score, 3)
         if delta > T_SUGGEST:
             best["selected"] = True
             return {
@@ -472,10 +586,14 @@ def process_token(word: str, prev_word: str | None) -> dict:
                 "delta": delta, "candidates": evaluated[:5],
             }
 
+    # 6.8. Склейка + 1 опечатка (водадетскпя -> вода детская)
+    fseg = fuzzy_viterbi_segment(word, DICTIONARY)
+    if fseg:
+        joined = " ".join(fseg)
         return {
-            "input": word, "output": word, "decision": "KEEP",
-            "reason": "Кандидаты не прошли порог",
-            "delta": 0.0, "candidates": evaluated[:5],
+            "input": word, "output": joined, "decision": "AUTO_FIX",
+            "reason": "Fuzzy-сегментация (склейка + опечатка)",
+            "delta": 5.0, "candidates": [],
         }
 
     return {
@@ -487,6 +605,9 @@ def process_token(word: str, prev_word: str | None) -> dict:
 
 def run_pipeline(raw_query: str) -> dict:
     tokens = normalize_query(raw_query)
+
+    if any(re.search(r"[а-я]", t) for t in tokens):
+        tokens = ["с" if t == "c" else t for t in tokens]
 
     if len(tokens) >= 2 and all(re.fullmatch(r"[a-z\[\];',.]+", t) for t in tokens):
         ru_tokens = [t.translate(QWERTY_TO_RU) for t in tokens]
@@ -529,7 +650,7 @@ def run_pipeline(raw_query: str) -> dict:
 
     return {
         "decision": overall,
-        "corrected": corrected_query,
+        "corrected": raw_query if overall == "KEEP" else corrected_query,
         "trace": trace,
     }
 
