@@ -91,14 +91,17 @@ TRANSLIT_CHARS = str.maketrans({
     "u": "у", "f": "ф", "h": "х", "c": "ц", "y": "ы", "w": "в",
 })
 
-def normalize_query(text: str) -> list[str]:
+def normalize_query(text: str) -> tuple[list[str], bool]:
     """Нижний регистр, ё -> е, сохранение % и /, расклейка кириллицы+латиницы."""
     text = text.lower().replace("ё", "е")
     text = re.sub(r"[^\w\s\[\];',.%/-]", " ", text)
 
-    # Расклеиваем склейки вида соединительusb, kinderяйцо, oldызшсу (латиница >= 2 букв)
-    text = re.sub(r"([а-я])([a-z]{2,})", r"\1 \2", text)
-    text = re.sub(r"([a-z]{2,})([а-я])", r"\1 \2", text)
+    norm_fixed = False
+    new_text = re.sub(r"([а-я])([a-z]{2,})", r"\1 \2", text)
+    new_text = re.sub(r"([a-z]{2,})([а-я])", r"\1 \2", new_text)
+    if new_text != text:
+        norm_fixed = True
+        text = new_text
 
     tokens = text.split()
     cleaned = []
@@ -106,12 +109,15 @@ def normalize_query(text: str) -> list[str]:
         has_cyr = bool(re.search(r"[а-я]", tok))
         has_lat = bool(re.search(r"[a-z]", tok))
         if has_cyr and has_lat:
-            tok = tok.translate(MIXED_LATIN_TO_CYR)
+            fixed_tok = tok.translate(MIXED_LATIN_TO_CYR)
+            if fixed_tok != tok:
+                norm_fixed = True
+                tok = fixed_tok
         if has_cyr:
             tok = tok.strip(".,;[]'")
         if tok:
             cleaned.append(tok)
-    return cleaned
+    return cleaned, norm_fixed
 
 
 def fix_layout(word: str) -> str | None:
@@ -370,7 +376,7 @@ def fuzzy_viterbi_segment(word: str, dictionary: dict) -> list[str] | None:
     for i in range(2, n - 2):
         left, right = word[:i], word[i:]
         # Вариант А: левая часть в словаре, правая — с 1 опечаткой
-        if (len(left) >= 3 or left in PREPOSITIONS_2) and left in dictionary and len(right) >= 4:
+        if len(left) >= 3 and left in dictionary and len(right) >= 4:
             cands = set(DELETES_INDEX.get(right, set()))
             for d in generate_deletes(right, 1):
                 if d in dictionary:
@@ -420,7 +426,7 @@ def find_missing_letters_candidate(word: str) -> str | None:
         return None
     for cand in PREFIX2_INDEX.get(word[:2], []):
         diff = len(cand) - len(word)
-        if 1 <= diff <= 3 and cand[-1] == word[-1] and is_subsequence(word, cand):
+        if 1 <= diff <= (2 if len(word) <= 6 else 3) and cand[-1] == word[-1] and is_subsequence(word, cand):
             return cand
     return None
 
@@ -604,7 +610,7 @@ def process_token(word: str, prev_word: str | None) -> dict:
 
 
 def run_pipeline(raw_query: str) -> dict:
-    tokens = normalize_query(raw_query)
+    tokens, norm_fixed = normalize_query(raw_query)
 
     if any(re.search(r"[а-я]", t) for t in tokens):
         tokens = ["с" if t == "c" else t for t in tokens]
@@ -641,7 +647,7 @@ def run_pipeline(raw_query: str) -> dict:
     corrected_query = " ".join(s["output"] for s in trace)
 
     # Итоговое решение по всему запросу
-    if "AUTO_FIX" in decisions and corrected_query != raw_query.lower().strip():
+    if ("AUTO_FIX" in decisions or norm_fixed) and corrected_query != raw_query.lower().strip():
         overall = "AUTO_FIX"
     elif "SUGGEST" in decisions and corrected_query != raw_query.lower().strip():
         overall = "SUGGEST"
