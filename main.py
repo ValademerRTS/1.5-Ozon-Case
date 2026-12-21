@@ -6,6 +6,7 @@ from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
 import db
 from template import *
+from functools import lru_cache
 
 app = FastAPI(title="Ozon Fresh Spellcheck")
 
@@ -16,7 +17,6 @@ app = FastAPI(title="Ozon Fresh Spellcheck")
 DICTIONARY: dict[str, int] = db.DICTIONARY
 PRODUCTS: list[dict] = db.PRODUCTS
 
-# Безопасный фолбэк, если в db.py ещё нет этих структур
 WHITELIST: set[str] = getattr(db, "WHITELIST", {
     "epica", "nemoloko", "splat", "вкусвилл", "danone", "activia",
     "parmalat", "valio", "hochland", "barilla", "makfa", "bonduelle",
@@ -46,18 +46,23 @@ VOCAB_SIZE = len(DICTIONARY) or 1
 MAX_EDIT_DIST = 2
 
 # Веса для взвешенного Дамерау-Левенштейна
-W_PHONETIC = 0.35  # о <-> а, е <-> и
-W_NEIGHBOR = 0.55  # соседняя клавиша на ЙЦУКЕН
+W_PHONETIC = 0.35       # о <-> а, е <-> и
+W_NEIGHBOR = 0.55       # соседняя клавиша на ЙЦУКЕН
 W_TRANSPOSITION = 0.75  # перестановка соседних букв
-W_BASE = 1.0  # вставка, удаление, далёкая клавиша
+W_BASE = 1.0            # вставка, удаление, далёкая клавиша
 
 # Коэффициенты Noisy Channel: Score(c) = log P(c) - LAMBDA * dist + BETA * bigram
-LAMBDA = 4.5
+LAMBDA = 5.0
 BETA = 1.2
 
 # Пороги 3 зон уверенности (Delta = Score(c*) - Score(q))
-T_AUTO = 2.0
-T_SUGGEST = 0.8
+T_AUTO = 2.5
+T_SUGGEST = 1.0
+
+# Пороги для классических опечаток, попавших в словарь (свр -> сыр, доя -> для)
+RARE_WORD_MAX_FREQ = 25
+RARE_FIX_RATIO_SUB = 45
+RARE_FIX_RATIO_DOUBLE = 10
 
 # ==========================================
 # ЭТАП 1. ПРЕПРОЦЕССИНГ, РАСКЛАДКА И ZERO-HARM
@@ -91,6 +96,7 @@ TRANSLIT_CHARS = str.maketrans({
     "u": "у", "f": "ф", "h": "х", "c": "ц", "y": "ы", "w": "в",
 })
 
+
 def normalize_query(text: str) -> tuple[list[str], bool]:
     """Нижний регистр, ё -> е, сохранение % и /, расклейка кириллицы+латиницы."""
     text = text.lower().replace("ё", "е")
@@ -113,7 +119,7 @@ def normalize_query(text: str) -> tuple[list[str], bool]:
             if fixed_tok != tok:
                 norm_fixed = True
                 tok = fixed_tok
-        if has_cyr:
+        if has_cyr or tok.endswith((",", ".")):
             tok = tok.strip(".,;[]'")
         if tok:
             cleaned.append(tok)
@@ -188,7 +194,6 @@ def phonetic_key(word: str) -> str:
         "г": "к", "в": "ф", "ж": "ш",
     })
     w = w.translate(trans)
-    # Схлопывание удвоенных букв (каппучино -> капучино)
     return re.sub(r"(.)\1+", r"\1", w)
 
 
@@ -340,9 +345,49 @@ def bigram_bonus(prev_word: str | None, cand: str) -> float:
     bg_freq = BIGRAMS.get((prev_word, cand), 0)
     return math.log(bg_freq + 1) if bg_freq > 0 else 0.0
 
+@lru_cache(maxsize=100_000)
+def find_dict_typo(word: str) -> str | None:
+    """Ищет классическую опечатку среди словарных слов по раздельным порогам кратности."""
+    if len(word) < 3 or not re.fullmatch(r"[а-я]+", word):
+        return None
+
+    word_freq = DICTIONARY.get(word, 0)
+    cands = set(DELETES_INDEX.get(word, set()))
+    for d in generate_deletes(word, 1):
+        if d in DICTIONARY:
+            cands.add(d)
+        cands.update(DELETES_INDEX.get(d, set()))
+
+    best_cand = None
+    best_freq = 0
+    for cand in cands:
+        if cand == word:
+            continue
+        cand_freq = DICTIONARY.get(cand, 0)
+        ratio = cand_freq / max(word_freq, 1)
+        if ratio < RARE_FIX_RATIO_DOUBLE:
+            continue
+
+        w_dist = weighted_damerau_levenshtein(word, cand)
+
+        # 1. Удвоенные буквы или ь/ъ (чери -> черри, электроные -> электронные, плате -> платье)
+        is_double_or_sign = False
+        if abs(len(cand) - len(word)) == 1 and w_dist <= 1.0 and cand[-1] == word[-1]:
+            if re.sub(r"(.)\1+", r"\1", cand) == re.sub(r"(.)\1+", r"\1", word):
+                is_double_or_sign = True
+            elif cand.replace("ь", "").replace("ъ", "") == word.replace("ь", "").replace("ъ", ""):
+                is_double_or_sign = True
+
+        # 2. Соседняя клавиша / фонетика / перестановка (свр -> сыр, доя -> для)
+        is_sub_or_swap = (w_dist <= 0.75) and (ratio >= RARE_FIX_RATIO_SUB)
+
+        if (is_double_or_sign or is_sub_or_swap) and cand_freq > best_freq:
+            best_freq = cand_freq
+            best_cand = cand
+
+    return best_cand
 
 def score_candidate(query_word: str, cand: str, prev_word: str | None, source: str) -> dict:
-    # Для раскладки и транслита считаем минимальный штраф шума
     if source in ("layout", "translit"):
         w_dist = 0.25
     else:
@@ -350,7 +395,7 @@ def score_candidate(query_word: str, cand: str, prev_word: str | None, source: s
 
     lp = log_unigram_prob(cand)
     bg = bigram_bonus(prev_word, cand)
-    total_score = lp - LAMBDA * w_dist + BETA * bg
+    total_score = lp - LAMBDA * (w_dist ** 1.4) + BETA * bg
 
     return {
         "term": cand,
@@ -367,16 +412,16 @@ def score_candidate(query_word: str, cand: str, prev_word: str | None, source: s
 def fuzzy_viterbi_segment(word: str, dictionary: dict) -> list[str] | None:
     """Разбиение слипшихся слов, где в одной из половин 1 опечатка (водадетскпя -> вода детская)."""
     n = len(word)
-    if n < 7 or word in dictionary or not re.fullmatch(r"[а-я]+", word):
+    if n < 10 or word in dictionary or not re.fullmatch(r"[а-я]+", word):
         return None
 
     best_score = -1e18
     best_pair = None
 
-    for i in range(2, n - 2):
+    for i in range(3, n - 3):
         left, right = word[:i], word[i:]
         # Вариант А: левая часть в словаре, правая — с 1 опечаткой
-        if len(left) >= 3 and left in dictionary and len(right) >= 4:
+        if (len(left) >= 4 or left in {"без", "для"}) and left in dictionary and len(right) >= 4:
             cands = set(DELETES_INDEX.get(right, set()))
             for d in generate_deletes(right, 1):
                 if d in dictionary:
@@ -390,7 +435,7 @@ def fuzzy_viterbi_segment(word: str, dictionary: dict) -> list[str] | None:
                         best_pair = [left, c]
 
         # Вариант Б: правая часть в словаре, левая — с 1 опечаткой
-        if len(right) >= 3 and right in dictionary and len(left) >= 4:
+        if len(right) >= 4 and right in dictionary and len(left) >= 4:
             cands = set(DELETES_INDEX.get(left, set()))
             for d in generate_deletes(left, 1):
                 if d in dictionary:
@@ -447,13 +492,22 @@ def process_token(word: str, prev_word: str | None) -> dict:
             "delta": 0.0, "candidates": [],
         }
 
-    # 1.5. Числа, проценты и дроби (10%, 1/2, 1.5) -> ранний выход O(1)
-    if re.fullmatch(r"[\d.,%/-]+", word):
-        return {
-            "input": word, "output": word, "decision": "KEEP",
-            "reason": "Число/процент",
-            "delta": 0.0, "candidates": [],
-        }
+    # 1.5. Числа, объёмы, артикулы и модели (10%, 200мл, pova2, ep1220) -> KEEP
+    #      Одиночная цифра-опечатка внутри слова (m8lka) или на конце кириллицы (дошира3) -> идёт дальше в SymSpell
+    if any(ch.isdigit() for ch in word):
+        digit_count = sum(ch.isdigit() for ch in word)
+        is_typo_digit = (
+                digit_count == 1
+                and len(word) >= 4
+                and word[0].isalpha()
+                and not re.fullmatch(r"[a-z-]+\d+", word)  # не трогаем модели типа pova2
+        )
+        if not is_typo_digit:
+            return {
+                "input": word, "output": word, "decision": "KEEP",
+                "reason": "Число/модель с цифрами",
+                "delta": 0.0, "candidates": [],
+            }
 
     # 1.8. Транслит только для неизвестной латиницы (не ломаем nachos, fito forma)
     if word not in DICTIONARY and word not in WHITELIST:
@@ -466,8 +520,19 @@ def process_token(word: str, prev_word: str | None) -> dict:
                 "candidates": [score_candidate(word, tr, prev_word, "translit")],
             }
 
-    # 2. Точное совпадение в словаре -> ранний выход O(1)
+    # 2. Точное совпадение в словаре -> ранний выход O(1) для частых слов,
+    #    но редкие слова (freq <= 25) проверяем на классическую 1-буквенную опечатку (свр -> сыр, доя -> для)
+    # 2. Точное совпадение в словаре -> проверка на классическую опечатку (кэш O(1))
     if word in DICTIONARY:
+        dict_fix = find_dict_typo(word)
+        if dict_fix:
+            return {
+                "input": word, "output": dict_fix, "decision": "AUTO_FIX",
+                "reason": f"Классическая опечатка в словаре",
+                "delta": 5.0,
+                "candidates": [score_candidate(word, dict_fix, prev_word, "rare_dict_fix")],
+            }
+
         return {
             "input": word, "output": word, "decision": "KEEP",
             "reason": "Точное совпадение в словаре",
@@ -493,30 +558,18 @@ def process_token(word: str, prev_word: str | None) -> dict:
                 for cand in DELETES_INDEX.get(d, set()):
                     basket.setdefault(cand, "layout+symspell")
 
-    # 3b. SymSpell и Фонетика — только для кириллицы от 3 букв (не ломаем латинские бренды типа wooster)
+    # 3b. SymSpell (для латиницы от 5 букв, для кириллицы от 3 букв)
+    min_sym_len = 5 if re.fullmatch(r"[a-z-]+", word) else 3
+    if len(word) >= min_sym_len:
+        variants = [word] + list(generate_deletes(word, MAX_EDIT_DIST))
+        for v in variants:
+            if v in DICTIONARY:
+                basket.setdefault(v, "symspell")
+            for cand in DELETES_INDEX.get(v, set()):
+                basket.setdefault(cand, "symspell")
+
+    # 3c. Фонетический индекс (для кириллицы от 3 букв)
     if len(word) >= 3 and re.fullmatch(r"[а-я-]+", word):
-        variants = [word] + list(generate_deletes(word, MAX_EDIT_DIST))
-        for v in variants:
-            if v in DICTIONARY:
-                basket.setdefault(v, "symspell")
-            for cand in DELETES_INDEX.get(v, set()):
-                basket.setdefault(cand, "symspell")
-
-        pkey = phonetic_key(word)
-        for cand in PHONETIC_INDEX.get(pkey, set()):
-            basket.setdefault(cand, "phonetic")
-
-    # 3c. SymSpell (для коротких слов <= 2 букв не запускаем, чтобы не ломать предлоги)
-    if len(word) >= 3:
-        variants = [word] + list(generate_deletes(word, MAX_EDIT_DIST))
-        for v in variants:
-            if v in DICTIONARY:
-                basket.setdefault(v, "symspell")
-            for cand in DELETES_INDEX.get(v, set()):
-                basket.setdefault(cand, "symspell")
-
-    # 3d. Фонетический индекс
-    if len(word) >= 3:
         pkey = phonetic_key(word)
         for cand in PHONETIC_INDEX.get(pkey, set()):
             basket.setdefault(cand, "phonetic")
@@ -685,7 +738,6 @@ def search(payload: dict):
     result = run_pipeline(raw_query)
     decision = "KEEP" if force_original else result["decision"]
 
-    # В режиме AUTO_FIX ищем по исправленному; в SUGGEST и KEEP — по исходному
     active_query = result["corrected"] if decision == "AUTO_FIX" else raw_query.lower()
     terms = active_query.split()
     matched = [p for p in PRODUCTS if all(t in p["name"].lower() for t in terms)]
