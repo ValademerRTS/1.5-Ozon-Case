@@ -1,12 +1,19 @@
 import math
+import csv
+import gzip
 import re
+import sys
 import time
+from pathlib import Path
+from threading import Lock
 from collections import defaultdict
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
 import db
-from template import *
+from template import templ
 from functools import lru_cache
+from sage_model import SageLLMSpellchecker
+from v2_sage import V2Reranker, FINAL_WEIGHT, FINAL_KEEP_BONUS
 
 app = FastAPI(title="Ozon Fresh Spellcheck")
 
@@ -22,14 +29,17 @@ WHITELIST: set[str] = getattr(db, "WHITELIST", {
     "parmalat", "valio", "hochland", "barilla", "makfa", "bonduelle",
 })
 
-BIGRAMS: dict[tuple[str, str], int] = getattr(db, "BIGRAMS", {
-    ("сыр", "российский"): 5000,
-    ("сок", "добрый"): 6000,
-    ("молоко", "домик"): 4500,
-    ("молоко", "простоквашино"): 7000,
-    ("хлеб", "бородинский"): 4000,
-    ("йогурт", "греческий"): 3500,
-})
+def load_events():
+    path = Path(__file__).parent / "data" / "events.tsv.gz"
+    with gzip.open(path, "rt", encoding="utf-8", newline="") as stream:
+        pairs = {(sys.intern(a), sys.intern(b)): int(count)
+                 for a, b, count in csv.reader(stream, delimiter="\t")}
+    if len(pairs) != 466995 or len(DICTIONARY) != 61585 or len(PRODUCTS) != 50000:
+        raise ValueError("Expected the complete Golden Set V3 benchmark data")
+    return pairs
+
+
+BIGRAMS = load_events()
 
 TRANSLIT_MAP: dict[str, str] = getattr(db, "TRANSLIT_MAP", {
     "pepsi": "пепси",
@@ -718,11 +728,28 @@ def run_pipeline(raw_query: str) -> dict:
 # API ПОИСКА
 # ==========================================
 
+_model_lock = Lock()
+
+
+@lru_cache(maxsize=1)
+def _load_checker():
+    return V2Reranker(sys.modules[__name__], SageLLMSpellchecker(),
+                      weight=FINAL_WEIGHT, keep_bonus=FINAL_KEEP_BONUS)
+
+
+def get_checker():
+    with _model_lock:
+        return _load_checker()
+
+
 @app.post("/api/search")
 def search(payload: dict):
     start = time.perf_counter()
     raw_query = str(payload.get("query", "")).strip()
     force_original = bool(payload.get("force_original", False))
+    limit = payload.get("limit")
+    if not isinstance(limit, int) or limit < 1:
+        limit = None
 
     if not raw_query:
         return {
@@ -732,10 +759,10 @@ def search(payload: dict):
             "latency_ms": 0,
             "index_size": len(DELETES_INDEX),
             "trace": [],
-            "products": PRODUCTS,
+            "products": PRODUCTS[:limit],
         }
 
-    result = run_pipeline(raw_query)
+    result = get_checker().run_pipeline(raw_query)
     decision = "KEEP" if force_original else result["decision"]
 
     active_query = result["corrected"] if decision == "AUTO_FIX" else raw_query.lower()
@@ -749,7 +776,9 @@ def search(payload: dict):
         "latency_ms": round((time.perf_counter() - start) * 1000, 3),
         "index_size": len(DELETES_INDEX),
         "trace": result["trace"],
-        "products": matched,
+        "v2_corrected": result.get("v2_corrected", result["corrected"]),
+        "sage_trace": result.get("sage_trace", []),
+        "products": matched[:limit],
     }
 
 

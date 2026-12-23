@@ -2,7 +2,7 @@ templ = '''<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>OZON — Поиск товаров (Noisy Channel + Каскад)</title>
+    <title>Ozon Fresh · V2 + SAGE</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
         body { background: #FFFFFF; color: #070707; }
@@ -67,6 +67,9 @@ templ = '''<!DOCTYPE html>
     <main class="container">
         <div class="demo-bar">
             <span>Быстрые тесты:</span>
+            <span class="chip" onclick="quickSearch('масдам')">масдам</span>
+            <span class="chip" onclick="quickSearch('комар')">комар</span>
+            <span class="chip" onclick="quickSearch('иаслин')">иаслин</span>
             <span class="chip" onclick="quickSearch('малако')">малако (опечатка)</span>
             <span class="chip" onclick="quickSearch('vjkjrj')">vjkjrj (раскладка)</span>
             <span class="chip" onclick="quickSearch('сырроссийский')">сырроссийский (слитно)</span>
@@ -84,9 +87,10 @@ templ = '''<!DOCTYPE html>
 
         <div id="xrayPanel" class="xray">
             <div class="xray-head">
-                <span>Разбор 4-этапного пайплайна (Noisy Channel + Каскад)</span>
+                <span>V2 + SAGE · разбор решения</span>
                 <span id="xrayMeta" style="font-family:monospace; color:#707F8D; font-size:12px;"></span>
             </div>
+            <div id="ranking"></div>
             <div id="xrayBody"></div>
         </div>
 
@@ -95,6 +99,11 @@ templ = '''<!DOCTYPE html>
 
     <script>
         let xrayOpen = true;
+        function escapeText(text) {
+            const span = document.createElement('span');
+            span.textContent = text;
+            return span.innerHTML;
+        }
         function toggleXray() {
             xrayOpen = !xrayOpen;
             document.getElementById('xrayPanel').style.display = xrayOpen ? 'block' : 'none';
@@ -112,6 +121,9 @@ templ = '''<!DOCTYPE html>
             const panel = document.getElementById('xrayPanel');
             if (!data.trace || !data.trace.length) { panel.style.display = 'none'; return; }
             document.getElementById('xrayMeta').innerText = `Решение: ${data.decision} · Индекс: ${data.index_size} · ${data.latency_ms} мс`;
+            document.getElementById('ranking').textContent = data.sage_trace?.length
+                ? `Каскад V2 выбрал «${data.v2_corrected}». После оценки SAGE — «${data.corrected}».`
+                : 'Каскад завершил обработку без вызова SAGE.';
 
             document.getElementById('xrayBody').innerHTML = data.trace.map(t => {
                 const table = t.candidates.length ? `
@@ -119,7 +131,7 @@ templ = '''<!DOCTYPE html>
                         <tr><th>Кандидат</th><th>Генератор</th><th>W-Dist</th><th>Частота</th><th>log P(c)</th><th>Биграмма</th><th>Score</th></tr>
                         ${t.candidates.map(c => `
                             <tr class="${c.selected ? 'row-win' : ''}">
-                                <td>${c.term}</td><td>${c.source}</td><td>${c.w_dist}</td>
+                                <td>${escapeText(c.term)}</td><td>${c.source}</td><td>${c.w_dist}</td>
                                 <td>${c.freq}</td><td>${c.log_p}</td><td>+${c.bigram}</td><td><b>${c.score}</b></td>
                             </tr>`).join('')}
                     </table>` : '';
@@ -127,7 +139,7 @@ templ = '''<!DOCTYPE html>
                 return `
                 <div class="token-block">
                     <div class="token-title">
-                        <span>«${t.input}» → «${t.output}»</span>
+                        <span>«${escapeText(t.input)}» → «${escapeText(t.output)}»</span>
                         <span class="status-tag st-${t.decision}">${t.decision}</span>
                         <span style="font-size:12px; color:#707F8D;">${t.reason}</span>
                     </div>
@@ -142,7 +154,7 @@ templ = '''<!DOCTYPE html>
             const res = await fetch('/api/search', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({query: q, force_original: forceOriginal})
+                body: JSON.stringify({query: q, force_original: forceOriginal, limit: 40})
             });
             const data = await res.json();
 
@@ -153,13 +165,14 @@ templ = '''<!DOCTYPE html>
             if (data.decision === 'AUTO_FIX') {
                 banner.style.display = 'flex';
                 bannerText.innerHTML = `
-                    <div class="spell-main">Показаны результаты по запросу «${data.corrected}»</div>
-                    <div class="spell-sub">Искать вместо этого «<a class="spell-link" onclick="doSearch(true)">${data.original}</a>»</div>`;
+                    <div class="spell-main">Показаны результаты по запросу «${escapeText(data.corrected)}»</div>
+                    <div class="spell-sub">Искать вместо этого «<a class="spell-link" onclick="doSearch(true)">${escapeText(data.original)}</a>»</div>`;
             } else if (data.decision === 'SUGGEST') {
                 banner.style.display = 'flex';
                 bannerText.innerHTML = `
-                    <div class="spell-main">Возможно, вы имели в виду «<a class="spell-link" onclick="quickSearch('${data.corrected}')">${data.corrected}</a>»?</div>
-                    <div class="spell-sub">Показаны результаты по исходному запросу «${data.original}»</div>`;
+                    <div class="spell-main">Возможно, вы имели в виду «<a class="spell-link">${escapeText(data.corrected)}</a>»?</div>
+                    <div class="spell-sub">Показаны результаты по исходному запросу «${escapeText(data.original)}»</div>`;
+                bannerText.querySelector('a').onclick = () => quickSearch(data.corrected);
             } else {
                 banner.style.display = 'none';
             }
@@ -178,7 +191,7 @@ templ = '''<!DOCTYPE html>
                     <div>
                         <div class="card-img" style="background:${p.bg}">${p.img}<div class="discount-tag">−${disc}%</div></div>
                         <div class="price-row"><span class="price-ozon">${p.price} ₽</span><span class="price-old">${p.old_price} ₽</span></div>
-                        <div class="card-title">${p.name}</div>
+                        <div class="card-title">${escapeText(p.name)}</div>
                         <div class="rating">★ ${p.rating} · ${p.reviews} отзывов</div>
                     </div>
                     <button class="buy-btn">В корзину</button>

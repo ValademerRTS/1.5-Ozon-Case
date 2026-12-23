@@ -1,0 +1,1001 @@
+﻿id;query;expected;should_change;group;error_type;split;freq_3d
+1;без сахара;без сахара;0;traffic;clean;test;947
+2;марс;марс;0;traffic;clean;test;67
+3;прокладки;прокладки;0;traffic;clean;test;833
+4;картофель;картофель;0;traffic;clean;test;2234
+5;брюшки семги;брюшки семги;0;traffic;clean;test;2
+6;мармелад мишки;мармелад мишки;0;traffic;clean;test;5
+7;фуэт;фуэт;0;traffic;clean;test;96
+8;сетка для окон;сетка для окон;0;traffic;clean;test;4
+9;пюре с котлетой;пюре с котлетой;0;traffic;clean;test;2
+10;дезодорант;дезодорант;0;traffic;clean;test;268
+11;паста;паста;0;traffic;clean;test;289
+12;coca;coca;0;traffic;clean;test;15
+13;фильтры для воды барьер б 200;фильтры для воды барьер б 200;0;traffic;clean;test;1
+14;шея свиная;шея свиная;0;traffic;clean;test;29
+15;пакет для льда;пакет для льда;0;traffic;clean;test;8
+16;от комаров;от комаров;0;traffic;clean;test;740
+17;сок;сок;0;traffic;clean;test;3619
+18;семечки от мартина;семечки от мартина;0;traffic;clean;test;45
+19;тески слесарные;тиски слесарные;1;traffic;typo;test;4
+20;hm;hm;0;traffic;clean;test;4
+21;газель;газель;0;traffic;clean;test;1
+22;сухарики;сухарики;0;traffic;clean;test;954
+23;рич с малиной;рич с малиной;0;traffic;clean;test;1
+24;капли для линз;капли для линз;0;traffic;clean;test;3
+25;кофе растворимый;кофе растворимый;0;traffic;clean;test;265
+26;ящик антивандальный;ящик антивандальный;0;traffic;clean;test;1
+27;готовая еда;готовая еда;0;traffic;clean;test;313
+28;шторы блекаут брайт-декор;шторы блекаут брайт-декор;0;traffic;clean;test;2
+29;мойва;мойва;0;traffic;clean;test;45
+30;колбаски;колбаски;0;traffic;clean;test;378
+31;симилак голд 1;симилак голд 1;0;traffic;clean;test;1
+32;олейна масло;олейна масло;0;traffic;clean;test;1
+33;пластыри большие;пластыри большие;0;traffic;clean;test;1
+34;носки новорожденого;носки новорожденного;1;traffic;typo;test;1
+35;наполнитель pi pi;наполнитель pi pi;0;traffic;clean;test;1
+36;зелень;зелень;0;traffic;clean;test;1130
+37;орехи сладкие;орехи сладкие;0;traffic;clean;test;1
+38;перекус;перекус;0;traffic;clean;test;59
+39;отривин;отривин;0;traffic;clean;test;51
+40;счастье;счастье;0;traffic;clean;test;55
+41;порошок стиральный автомат;порошок стиральный автомат;0;traffic;clean;test;11
+42;бумага туалетнач;бумага туалетная;1;traffic;typo;test;3
+43;огурцы;огурцы;0;traffic;clean;test;3474
+44;ореховая паста;ореховая паста;0;traffic;clean;test;25
+45;смесь овощей;смесь овощей;0;traffic;clean;test;7
+46;хохланд;хохланд;0;traffic;clean;test;11
+47;масло сливочное;масло сливочное;0;traffic;clean;test;839
+48;сырок;сырок;0;traffic;clean;test;808
+49;напиток холодный;напиток холодный;0;traffic;clean;test;2
+50;тренировочные тетради по впр 4 класс;тренировочные тетради по впр 4 класс;0;traffic;clean;test;2
+51;квпс белый;квас белый;1;traffic;typo;test;2
+52;базирон;базирон;0;traffic;clean;test;6
+53;минеральная;минеральная;0;traffic;clean;test;70
+54;сливки 500;сливки 500;0;traffic;clean;test;2
+55;творожок детский лукошко;творожок детский лукошко;0;traffic;clean;test;1
+56;капсулы для стирки;капсулы для стирки;0;traffic;clean;test;82
+57;шелковица;шелковица;0;traffic;clean;test;30
+58;тарелки;тарелки;0;traffic;clean;test;81
+59;напиток ячменный;напиток ячменный;0;traffic;clean;test;2
+60;байкал;байкал;0;traffic;clean;test;182
+61;чехол на huawei y6p;чехол на huawei y6p;0;traffic;clean;test;2
+62;автомат;автомат;0;traffic;clean;test;19
+63;сок банановый;сок банановый;0;traffic;clean;test;13
+64;чехол для одежды;чехол для одежды;0;traffic;clean;test;10
+65;горошек;горошек;0;traffic;clean;test;335
+66;салат цезарьс куртцей;салат цезарь с курицей;1;traffic;two_errors;test;1
+67;изолепсис;изолепсис;0;traffic;clean;test;1
+68;батон с семечками;батон с семечками;0;traffic;clean;test;1
+69;dr;dr;0;traffic;clean;test;3
+70;малина;малина;0;traffic;clean;test;363
+71;лимон;лимон;0;traffic;clean;test;1190
+72;ближние горки;ближние горки;0;traffic;clean;test;29
+73;тунец tuna;тунец tuna;0;traffic;clean;test;1
+74;футоболуа кондитера;футболка кондитера;1;traffic;two_errors;test;1
+75;блинв;блины;1;traffic;typo;test;11
+76;колготки детские;колготки детские;0;traffic;clean;test;8
+77;молоко домик;молоко домик;0;traffic;clean;test;13
+78;маска гай ыокс;маска гай фокс;1;traffic;typo;test;2
+79;пиво;пиво;0;traffic;clean;test;703
+80;бабл ти;бабл ти;0;traffic;clean;test;78
+81;кокосовый сахар;кокосовый сахар;0;traffic;clean;test;6
+82;доя смесителей;для смесителей;1;traffic;typo;test;1
+83;пена для обуви, salton sport, очищение кроссовок и подошв, 200 мл;пена для обуви, salton sport, очищение кроссовок и подошв, 200 мл;0;traffic;clean;test;2
+84;рыбные котлеты;рыбные котлеты;0;traffic;clean;test;28
+85;скраб;скраб;0;traffic;clean;test;72
+86;котлеты куриные;котлеты куриные;0;traffic;clean;test;34
+87;сушки с маком;сушки с маком;0;traffic;clean;test;16
+88;растительные котлеты;растительные котлеты;0;traffic;clean;test;1
+89;масло лавр 10 на 40;масло лавр 10 на 40;0;traffic;clean;test;2
+90;рыба нарезка;рыба нарезка;0;traffic;clean;test;3
+91;сухой корм proplan purina;сухой корм proplan purina;0;traffic;clean;test;1
+92;вода детская;вода детская;0;traffic;clean;test;618
+93;маршмеллоу;маршмеллоу;0;traffic;clean;test;110
+94;окрошка;окрошка;0;traffic;clean;test;563
+95;копченые;копченые;0;traffic;clean;test;12
+96;милка;милка;0;traffic;clean;test;274
+97;акрилан;акрилан;0;traffic;clean;test;6
+98;корм для котят royal canin;корм для котят royal canin;0;traffic;clean;test;3
+99;ддля удаления кутикулы;для удаления кутикулы;1;traffic;typo;test;1
+100;стронгхолд;стронгхолд;0;traffic;clean;test;2
+101;беляши;беляши;0;traffic;clean;test;6
+102;тростниковый сахар кусковой;тростниковый сахар кусковой;0;traffic;clean;test;2
+103;нож;нож;0;traffic;clean;test;132
+104;аквагрим;аквагрим;0;traffic;clean;test;22
+105;горох;горох;0;traffic;clean;test;330
+106;майка женская;майка женская;0;traffic;clean;test;25
+107;вешенки;вешенки;0;traffic;clean;test;25
+108;оливкое масло;оливковое масло;1;traffic;typo;test;2
+109;утягивающее боди;утягивающее боди;0;traffic;clean;test;1
+110;таблетки для кофемашин от накипи;таблетки для кофемашин от накипи;0;traffic;clean;test;1
+111;шорты;шорты;0;traffic;clean;test;437
+112;часы электроные;часы электронные;1;traffic;typo;test;1
+113;ламинирование ресниц i;ламинирование ресниц i;0;traffic;clean;test;1
+114;витамин д 3 детримакс 1500;витамин д 3 детримакс 1500;0;traffic;clean;test;1
+115;шарлиз;шарлиз;0;traffic;clean;test;17
+116;коровка;коровка;0;traffic;clean;test;64
+117;ковш;ковш;0;traffic;clean;test;44
+118;птичка;птичка;0;traffic;clean;test;17
+119;деликатес;деликатес;0;traffic;clean;test;4
+120;корм холистик влажный для кошек;корм холистик влажный для кошек;0;traffic;clean;test;1
+121;чистая линия;чистая линия;0;traffic;clean;test;69
+122;водный пистолет электрический маленький;водный пистолет электрический маленький;0;traffic;clean;test;1
+123;амка снежок;амка снежок;0;traffic;clean;test;2
+124;вода;вода;0;traffic;clean;test;5897
+125;смазка интимная анальная;смазка интимная анальная;0;traffic;clean;test;1
+126;носки детские;носки детские;0;traffic;clean;test;46
+127;сладкий набор;сладкий набор;0;traffic;clean;test;5
+128;шпикачки;шпикачки;0;traffic;clean;test;36
+129;papia;papia;0;traffic;clean;test;46
+130;соевое молоко;соевое молоко;0;traffic;clean;test;16
+131;ваза;ваза;0;traffic;clean;test;158
+132;халва;халва;0;traffic;clean;test;192
+133;конфеты;конфеты;0;traffic;clean;test;1616
+134;никольское шоссе 31;никольское шоссе 31;0;traffic;clean;test;2
+135;шлем пилота истребителя;шлем пилота истребителя;0;traffic;clean;test;2
+136;кукла;кукла;0;traffic;clean;test;139
+137;корнишоны;корнишоны;0;traffic;clean;test;96
+138;фрутоняня кролик пюре;фрутоняня кролик пюре;0;traffic;clean;test;1
+139;борэоми;боржоми;1;traffic;typo;test;1
+140;dove дезодорант;dove дезодорант;0;traffic;clean;test;6
+141;питьевая вода 19 л;питьевая вода 19 л;0;traffic;clean;test;1
+142;брелок;брелок;0;traffic;clean;test;35
+143;макфа;макфа;0;traffic;clean;test;68
+144;телефон;телефон;0;traffic;clean;test;166
+145;лист нори для онигири;лист нори для онигири;0;traffic;clean;test;1
+146;вода 1л негазированная;вода 1л негазированная;0;traffic;clean;test;1
+147;песок;песок;0;traffic;clean;test;52
+148;рукавицы строительные;рукавицы строительные;0;traffic;clean;test;1
+149;свежая форель мурманск;свежая форель мурманск;0;traffic;clean;test;1
+150;sl150;sl150;0;traffic;clean;test;2
+151;кофточка;кофточка;0;traffic;clean;test;2
+152;подогреватель автомобильный для детского питания maman ls-c005;подогреватель автомобильный для детского питания maman ls-c005;0;traffic;clean;test;1
+153;вафельница;вафельница;0;traffic;clean;test;57
+154;эклеры;эклеры;0;traffic;clean;test;142
+155;компас;компас;0;traffic;clean;test;4
+156;купальник женский слитный 44;купальник женский слитный 44;0;traffic;clean;test;2
+157;готовая кда;готовая еда;1;traffic;typo;test;5
+158;соски;соски;0;traffic;clean;test;24
+159;ласка;ласка;0;traffic;clean;test;214
+160;белье;белье;0;traffic;clean;test;25
+161;детские ножницы;детские ножницы;0;traffic;clean;test;2
+162;салат;салат;0;traffic;clean;test;2067
+163;сиропы для лимонада;сиропы для лимонада;0;traffic;clean;test;2
+164;брюки женские для похода;брюки женские для похода;0;traffic;clean;test;1
+165;кура;кура;0;traffic;clean;test;30
+166;silverme;silverme;0;traffic;clean;test;2
+167;киндер сюрприз яйцо упаковка;киндер сюрприз яйцо упаковка;0;traffic;clean;test;2
+168;варенье клубничное;варенье клубничное;0;traffic;clean;test;12
+169;пшеничная;пшеничная;0;traffic;clean;test;11
+170;нори;нори;0;traffic;clean;test;412
+171;мука;мука;0;traffic;clean;test;943
+172;сменные файлы для пилочки;сменные файлы для пилочки;0;traffic;clean;test;1
+173;дайкон;дайкон;0;traffic;clean;test;27
+174;пастила;пастила;0;traffic;clean;test;504
+175;чехол для щетки philips;чехол для щетки philips;0;traffic;clean;test;1
+176;7up;7up;0;traffic;clean;test;6
+177;freshbar;freshbar;0;traffic;clean;test;2
+178;овсяное молоко;овсяное молоко;0;traffic;clean;test;25
+179;каруста;капуста;1;traffic;typo;test;31
+180;adiddas;adidas;1;traffic;typo;test;1
+181;теос;теос;0;traffic;clean;test;82
+182;велосипед взрослый алюминевый;велосипед взрослый алюминиевый;1;traffic;typo;test;2
+183;черви;черви;0;traffic;clean;test;7
+184;в глазуро;в глазури;1;traffic;typo;test;1
+185;луналед;луналед;0;traffic;clean;test;16
+186;тунец;тунец;0;traffic;clean;test;778
+187;вода с;вода с;0;traffic;clean;test;4
+188;кисточка для рисования;кисточка для рисования;0;traffic;clean;test;3
+189;соки детские;соки детские;0;traffic;clean;test;16
+190;суп yelli;суп yelli;0;traffic;clean;test;7
+191;одежда мальчику 64-70;одежда мальчику 64-70;0;traffic;clean;test;1
+192;контейнер для еды;контейнер для еды;0;traffic;clean;test;14
+193;топпинг карамельный;топпинг карамельный;0;traffic;clean;test;1
+194;лед;лед;0;traffic;clean;test;1439
+195;игрушки для секса;игрушки для секса;0;traffic;clean;test;2
+196;каша жидкая;каша жидкая;0;traffic;clean;test;33
+197;чеснок;чеснок;0;traffic;clean;test;700
+198;мои покупки кроссовки;мои покупки кроссовки;0;traffic;clean;test;1
+199;поводок;поводок;0;traffic;clean;test;15
+200;плов;плов;0;traffic;clean;test;99
+201;металлический сайдинг;металлический сайдинг;0;traffic;clean;test;1
+202;вода газированная;вода газированная;0;traffic;clean;test;328
+203;фуэ;фуэ|фуэт;0;traffic;clean;test;1
+204;перец горошком;перец горошком;0;traffic;clean;test;15
+205;сырники глазированные;сырники глазированные;0;traffic;clean;test;2
+206;сулугуни;сулугуни;0;traffic;clean;test;166
+207;мандарины;мандарины;0;traffic;clean;test;190
+208;масло мяты;масло мяты;0;traffic;clean;test;1
+209;болоньез соус barilla;болоньез соус barilla|болоньезе соус barilla;0;traffic;clean;test;1
+210;маленькие стикеры;маленькие стикеры;0;traffic;clean;test;1
+211;орехи;орехи;0;traffic;clean;test;624
+212;киви;киви;0;traffic;clean;test;415
+213;баклажан;баклажан;0;traffic;clean;test;168
+214;ананас;ананас;0;traffic;clean;test;265
+215;раф симонс;раф симонс;0;traffic;clean;test;1
+216;корм для кошек сухой;корм для кошек сухой;0;traffic;clean;test;83
+217;большой папа мороженое;большой папа мороженое;0;traffic;clean;test;2
+218;свр косичка;сыр косичка;1;traffic;typo;test;3
+219;футболка;футболка;0;traffic;clean;test;409
+220;универсальная крышка для сковородки с силиконовым ободком;универсальная крышка для сковородки с силиконовым ободком;0;traffic;clean;test;1
+221;эндердракон;эндердракон;0;traffic;clean;test;1
+222;масло оливковое extra virgin;масло оливковое extra virgin;0;traffic;clean;test;2
+223;активиа йогурт без сахара;активиа йогурт без сахара;0;traffic;clean;test;1
+224;шлепки;шлепки;0;traffic;clean;test;104
+225;маска для волос;маска для волос;0;traffic;clean;test;82
+226;разрыхлитель для бисквита;разрыхлитель для бисквита;0;traffic;clean;test;1
+227;минкральная вода;минеральная вода;1;traffic;typo;test;1
+228;игрушка;игрушка;0;traffic;clean;test;183
+229;правая фара киа сид;правая фара киа сид;0;traffic;clean;test;1
+230;сухой корм для котят;сухой корм для котят;0;traffic;clean;test;7
+231;выпечка;выпечка;0;traffic;clean;test;212
+232;добрый кола;добрый кола;0;traffic;clean;test;177
+233;пюре бабушкино лукошко;пюре бабушкино лукошко;0;traffic;clean;test;9
+234;протеин;протеин;0;traffic;clean;test;626
+235;комар;комар;0;traffic;clean;test;26
+236;творог пластовой;творог пластовой;0;traffic;clean;test;18
+237;памперсы трусики 5 ночной;памперсы трусики 5 ночной;0;traffic;clean;test;1
+238;смузи j7;смузи j7;0;traffic;clean;test;7
+239;бедро куриное;бедро куриное;0;traffic;clean;test;57
+240;корм мираторг;корм мираторг;0;traffic;clean;test;12
+241;шоколад батончик;шоколад батончик;0;traffic;clean;test;3
+242;рефтамид;рефтамид;0;traffic;clean;test;28
+243;маскарпоне;маскарпоне;0;traffic;clean;test;176
+244;эскимо;эскимо;0;traffic;clean;test;96
+245;пакет холодильник;пакет холодильник;0;traffic;clean;test;3
+246;крем для рук sadoer;крем для рук sadoer;0;traffic;clean;test;1
+247;помада для губ;помада для губ;0;traffic;clean;test;10
+248;пюре кролик детское;пюре кролик детское;0;traffic;clean;test;2
+249;отключить уведомление;отключить уведомление;0;traffic;clean;test;1
+250;салфетки zewa;салфетки zewa;0;traffic;clean;test;5
+251;подгузники;подгузники;0;traffic;clean;test;309
+252;детский крем;детский крем;0;traffic;clean;test;24
+253;клубника свежая;клубника свежая;0;traffic;clean;test;167
+254;освежитель воздуха;освежитель воздуха;0;traffic;clean;test;71
+255;probulion;probulion;0;traffic;clean;test;1
+256;очки солнцезащитные женские бренд;очки солнцезащитные женские бренд;0;traffic;clean;test;1
+257;копуста;капуста;1;traffic;typo;test;2
+258;moony подгузники трусики тонкие;moony подгузники трусики тонкие;0;traffic;clean;test;1
+259;мука с высоким содержанием белка;мука с высоким содержанием белка;0;traffic;clean;test;2
+260;мясные;мясные;0;traffic;clean;test;2
+261;сенежская;сенежская;0;traffic;clean;test;129
+262;темный шоколад 75;темный шоколад 75;0;traffic;clean;test;1
+263;сыр твердый;сыр твердый;0;traffic;clean;test;125
+264;fito forma;fito forma;0;traffic;clean;test;4
+265;груша;груша;0;traffic;clean;test;233
+266;фрутопаффсы;фрутопаффсы;0;traffic;clean;test;5
+267;креветки;креветки;0;traffic;clean;test;1110
+268;мороженое milka;мороженое milka;0;traffic;clean;test;6
+269;сок персик;сок персик;0;traffic;clean;test;9
+270;баиат;батат;1;traffic;typo;test;1
+271;ролл;ролл;0;traffic;clean;test;157
+272;пекинская капуста;пекинская капуста;0;traffic;clean;test;39
+273;золотые наклейки на бутылки;золотые наклейки на бутылки;0;traffic;clean;test;2
+274;батон;батон;0;traffic;clean;test;1257
+275;мороженое магнат;мороженое магнат;0;traffic;clean;test;89
+276;толщиномер;толщиномер;0;traffic;clean;test;2
+277;rexona дезодорант 45;rexona дезодорант 45;0;traffic;clean;test;1
+278;хлебцы мини;хлебцы мини;0;traffic;clean;test;1
+279;азитромицин 500;азитромицин 500;0;traffic;clean;test;2
+280;корм для кошек;корм для кошек;0;traffic;clean;test;203
+281;тоник;тоник;0;traffic;clean;test;497
+282;таблетки;таблетки;0;traffic;clean;test;20
+283;бисвкитные рулетики;бисквитные рулетики;1;traffic;typo;test;2
+284;х;х;0;traffic;clean;test;9
+285;мороженое чистая линия;мороженое чистая линия;0;traffic;clean;test;52
+286;печенье на стевии;печенье на стевии;0;traffic;clean;test;2
+287;контейнер для;контейнер для;0;traffic;clean;test;2
+288;мука для блинов;мука для блинов;0;traffic;clean;test;3
+289;телефон самсунг 52;телефон самсунг 52;0;traffic;clean;test;1
+290;чиабатта;чиабатта;0;traffic;clean;test;205
+291;птитим;птитим;0;traffic;clean;test;73
+292;шпажки для шашлыка;шпажки для шашлыка;0;traffic;clean;test;3
+293;огурец;огурец;0;traffic;clean;test;363
+294;кашпо напольное;кашпо напольное;0;traffic;clean;test;3
+295;готовая;готовая;0;traffic;clean;test;12
+296;брауни;брауни;0;traffic;clean;test;79
+297;шампунь;шампунь;0;traffic;clean;test;906
+298;китикет;китикет;0;traffic;clean;test;8
+299;контейнер для кды;контейнер для еды;1;traffic;typo;test;1
+300;лодка на пульте управления;лодка на пульте управления;0;traffic;clean;test;2
+301;кольцо эрекционное с вибрацией;кольцо эрекционное с вибрацией;0;traffic;clean;test;2
+302;морковь резаная;морковь резаная;0;traffic;clean;test;1
+303;лосины женские;лосины женские;0;traffic;clean;test;7
+304;лаваш бездрожжевой;лаваш бездрожжевой;0;traffic;clean;test;5
+305;йогурт питьевой;йогурт питьевой;0;traffic;clean;test;211
+306;плате;платье;1;traffic;typo;test;2
+307;редиска;редиска;0;traffic;clean;test;267
+308;хирургическое форма;хирургическое форма|хирургическая форма;0;traffic;clean;test;12
+309;кондиционер;кондиционер;0;traffic;clean;test;271
+310;левомеколь;левомеколь;0;traffic;clean;test;20
+311;пещевой мел;пищевой мел;1;traffic;typo;test;1
+312;шлепанцы детские;шлепанцы детские;0;traffic;clean;test;3
+313;пылесос для бассейна;пылесос для бассейна;0;traffic;clean;test;6
+314;jacobs;jacobs;0;traffic;clean;test;23
+315;подарочные пакеты большие полиэтиленовые;подарочные пакеты большие полиэтиленовые;0;traffic;clean;test;1
+316;тряпка;тряпка;0;traffic;clean;test;79
+317;redmi narzo 30a;redmi narzo 30a;0;traffic;clean;test;1
+318;мороженое фруктовый лед;мороженое фруктовый лед;0;traffic;clean;test;17
+319;матирующие салфетки;матирующие салфетки;0;traffic;clean;test;3
+320;тампон;тампон;0;traffic;clean;test;28
+321;убтан;убтан;0;traffic;clean;test;1
+322;дом енота;дом енота;0;traffic;clean;test;1
+323;планшкт;планшет;1;traffic;typo;test;2
+324;кубаночка;кубаночка;0;traffic;clean;test;6
+325;витамин д3 10000 iu;витамин д3 10000 iu;0;traffic;clean;test;1
+326;бокс;бокс;0;traffic;clean;test;23
+327;белые брюки женские;белые брюки женские;0;traffic;clean;test;1
+328;варенец;варенец;0;traffic;clean;test;14
+329;ozon fresh;ozon fresh;0;traffic;clean;test;41
+330;вода газированная с соком;вода газированная с соком;0;traffic;clean;test;2
+331;belor design multitalent;belor design multitalent;0;traffic;clean;test;1
+332;булочки;булочки;0;traffic;clean;test;220
+333;сметана лук;сметана лук;0;traffic;clean;test;1
+334;огурц;огурцы|огурец;1;traffic;typo;test;25
+335;мальчику 6 лет;мальчику 6 лет;0;traffic;clean;test;2
+336;геркулес;геркулес;0;traffic;clean;test;344
+337;омывайка для автомобиля;омывайка для автомобиля;0;traffic;clean;test;1
+338;машинка;машинка;0;traffic;clean;test;84
+339;резак рэп 3;резак рэп 3;0;traffic;clean;test;2
+340;линзы цветные;линзы цветные;0;traffic;clean;test;10
+341;дольки апельсиновые;дольки апельсиновые;0;traffic;clean;test;1
+342;кетчуп;кетчуп;0;traffic;clean;test;1041
+343;дежалка для душа к стене;держалка для душа к стене;1;traffic;typo;test;1
+344;каша для куклы;каша для куклы;0;traffic;clean;test;1
+345;кофемашина series 1200 ep1220/00;кофемашина series 1200 ep1220/00;0;traffic;clean;test;1
+346;икра;икра;0;traffic;clean;test;546
+347;мидии;мидии;0;traffic;clean;test;236
+348;черешня;черешня;0;traffic;clean;test;1348
+349;hoop;hoop;0;traffic;clean;test;2
+350;мами;мами;0;traffic;clean;test;1
+351;майка черная;майка черная;0;traffic;clean;test;5
+352;таз;таз;0;traffic;clean;test;122
+353;батарейки аа;батарейки аа;0;traffic;clean;test;42
+354;обувь женская;обувь женская;0;traffic;clean;test;27
+355;динейка;линейка;1;traffic;typo;test;1
+356;сельдь;сельдь;0;traffic;clean;test;147
+357;зубные щетки splat мягкая;зубные щетки splat мягкая;0;traffic;clean;test;1
+358;вода 0,5;вода 0,5;0;traffic;clean;test;195
+359;рапаны;рапаны;0;traffic;clean;test;3
+360;pova2 chehol;pova2 чехол|pova 2 чехол;1;traffic;translit;test;2
+361;рыба филе пикша;рыба филе пикша;0;traffic;clean;test;1
+362;бальзам для волос перцовый.;бальзам для волос перцовый.;0;traffic;clean;test;2
+363;кепка;кепка;0;traffic;clean;test;160
+364;кальмары очищенные;кальмары очищенные;0;traffic;clean;test;1
+365;крупа;крупа;0;traffic;clean;test;67
+366;бекон говяжий;бекон говяжий;0;traffic;clean;test;6
+367;овсяная мука;овсяная мука;0;traffic;clean;test;7
+368;тизин;тизин;0;traffic;clean;test;43
+369;кукуруза;кукуруза;0;traffic;clean;test;724
+370;лосось;лосось;0;traffic;clean;test;254
+371;щербет без сахара;щербет без сахара;0;traffic;clean;test;2
+372;фломастеры;фломастеры;0;traffic;clean;test;66
+373;гандоны мужские;гандоны мужские;0;traffic;clean;test;1
+374;мыло;мыло;0;traffic;clean;test;589
+375;макароны готовые;макароны готовые;0;traffic;clean;test;2
+376;плетеные сумки женские через плечо основа;плетеные сумки женские через плечо основа;0;traffic;clean;test;1
+377;себозол;себозол;0;traffic;clean;test;9
+378;филе в панировке;филе в панировке;0;traffic;clean;test;6
+379;сыр ламбер;сыр ламбер;0;traffic;clean;test;78
+380;лист;лист;0;traffic;clean;test;2
+381;подоконник 2300*200 золотой дуб;подоконник 2300*200 золотой дуб;0;traffic;clean;test;2
+382;белочка;белочка;0;traffic;clean;test;12
+383;крфе молотый;кофе молотый;1;traffic;typo;test;1
+384;чипсы острые;чипсы острые;0;traffic;clean;test;22
+385;базилик;базилик;0;traffic;clean;test;286
+386;стельки;стельки;0;traffic;clean;test;44
+387;сыр бри;сыр бри;0;traffic;clean;test;58
+388;лаваш;лаваш;0;traffic;clean;test;1488
+389;морс;морс;0;traffic;clean;test;655
+390;вода минеральная газированная;вода минеральная газированная;0;traffic;clean;test;27
+391;масдаам;маасдам;1;traffic;typo;test;3
+392;свитер женский оверсайз короткий;свитер женский оверсайз короткий;0;traffic;clean;test;1
+393;газон;газон;0;traffic;clean;test;18
+394;от клещей;от клещей;0;traffic;clean;test;56
+395;анчоус консервы;анчоус консервы;0;traffic;clean;test;1
+396;капуста бекон;капуста бекон;0;traffic;clean;test;1
+397;трусы;трусы;0;traffic;clean;test;274
+398;mutti томаты;mutti томаты;0;traffic;clean;test;2
+399;always;always;0;traffic;clean;test;44
+400;подгузник для бассейна;подгузник для бассейна;0;traffic;clean;test;1
+401;ошейник для к;ошейник для к;0;traffic;clean;test;1
+402;икра красная натуральная;икра красная натуральная;0;traffic;clean;test;10
+403;шоколад москва;шоколад москва;0;traffic;clean;test;1
+404;стекломоющее miele;стекломоющее miele;0;traffic;clean;test;1
+405;рамен;рамен;0;traffic;clean;test;244
+406;женская обувь;женская обувь;0;traffic;clean;test;13
+407;ветчина клинская;ветчина клинская;0;traffic;clean;test;4
+408;сумка спортивная;сумка спортивная;0;traffic;clean;test;8
+409;уцхо-сунели;уцхо-сунели;0;traffic;clean;test;3
+410;macbook;macbook;0;traffic;clean;test;8
+411;украшение на торт;украшение на торт;0;traffic;clean;test;7
+412;мунурал;монурал;1;traffic;typo;test;2
+413;лимонада;лимонада;0;traffic;clean;test;2
+414;туалетная бумага;туалетная бумага;0;traffic;clean;test;965
+415;мороженое вологодское;мороженое вологодское;0;traffic;clean;test;9
+416;сырок глазированный;сырок глазированный;0;traffic;clean;test;78
+417;постирала;постирала;0;traffic;clean;test;1
+418;unica;unica;0;traffic;clean;test;1
+419;хлеб черный;хлеб черный;0;traffic;clean;test;165
+420;желтые стринги;желтые стринги;0;traffic;clean;test;1
+421;фильтр аквафор;фильтр аквафор;0;traffic;clean;test;5
+422;мицеллярная вода;мицеллярная вода;0;traffic;clean;test;15
+423;кислые змейки;кислые змейки;0;traffic;clean;test;2
+424;рюкзак;рюкзак;0;traffic;clean;test;116
+425;помпа для воды;помпа для воды;0;traffic;clean;test;26
+426;жваяка;жвачка;1;traffic;typo;test;5
+427;круглыц лед;круглый лед;1;traffic;typo;test;1
+428;чай эрл грей жасмин зелёный листовой;чай эрл грей жасмин зелёный листовой;0;traffic;clean;test;1
+429;доширак лапша;доширак лапша;0;traffic;clean;test;5
+430;пармезан;пармезан;0;traffic;clean;test;400
+431;топленное сливочное масло гхи;топленое сливочное масло гхи;1;traffic;typo;test;1
+432;тыква;тыква;0;traffic;clean;test;239
+433;топленое масло;топленое масло;0;traffic;clean;test;20
+434;рис для плова;рис для плова;0;traffic;clean;test;70
+435;сыр le gruyer;сыр le gruyer;0;traffic;clean;test;2
+436;памерс 4;памперс 4|памперсы 4;1;traffic;typo;test;1
+437;гродыуд;гродфуд;1;traffic;typo;test;2
+438;уголь;уголь;0;traffic;clean;test;347
+439;мята свежая;мята свежая;0;traffic;clean;test;79
+440;швабра с отжимом;швабра с отжимом;0;traffic;clean;test;21
+441;браслеты парные;браслеты парные;0;traffic;clean;test;3
+442;будьба картошка;бульба картошка;1;traffic;typo;test;2
+443;творог минская марка;творог минская марка;0;traffic;clean;test;1
+444;памперсы;памперсы;0;traffic;clean;test;245
+445;цветы букет;цветы букет;0;traffic;clean;test;13
+446;плов овощной;плов овощной;0;traffic;clean;test;2
+447;маски для лица lebe;маски для лица lebe;0;traffic;clean;test;1
+448;прикуриватель для авто;прикуриватель для авто;0;traffic;clean;test;1
+449;piccaninny club костюм;piccaninny club костюм;0;traffic;clean;test;1
+450;бальзам для волос женский;бальзам для волос женский;0;traffic;clean;test;12
+451;туфли;туфли;0;traffic;clean;test;50
+452;футболка для девочки;футболка для девочки;0;traffic;clean;test;9
+453;модоко;молоко;1;traffic;typo;test;34
+454;мужские летние брюки;мужские летние брюки;0;traffic;clean;test;2
+455;масло;масло;0;traffic;clean;test;967
+456;крабовые палочки;крабовые палочки;0;traffic;clean;test;240
+457;садовая мебель;садовая мебель;0;traffic;clean;test;8
+458;фетакса;фетакса;0;traffic;clean;test;163
+459;пауэрбанк;пауэрбанк;0;traffic;clean;test;9
+460;финики большие;финики большие;0;traffic;clean;test;2
+461;чай индия рассыпной;чай индия рассыпной;0;traffic;clean;test;1
+462;морковь;морковь;0;traffic;clean;test;1742
+463;пюре детское агуша;пюре детское агуша;0;traffic;clean;test;4
+464;антисептик для рук;антисептик для рук;0;traffic;clean;test;10
+465;терка;терка;0;traffic;clean;test;90
+466;сосиски из индейки;сосиски из индейки;0;traffic;clean;test;15
+467;корм кролику;корм кролику;0;traffic;clean;test;3
+468;hopla;hopla;0;traffic;clean;test;1
+469;кунжут;кунжут;0;traffic;clean;test;127
+470;омез таблетки;омез таблетки;0;traffic;clean;test;1
+471;регидрон;регидрон;0;traffic;clean;test;31
+472;la roche posay аска;la roche posay маска;1;traffic;typo;test;1
+473;lego;lego;0;traffic;clean;test;199
+474;скотч прозрачный;скотч прозрачный;0;traffic;clean;test;4
+475;куркумин;куркумин;0;traffic;clean;test;4
+476;перчатки одноразовые s;перчатки одноразовые s;0;traffic;clean;test;1
+477;вода 10 л;вода 10 л;0;traffic;clean;test;4
+478;лак для волос маленький;лак для волос маленький;0;traffic;clean;test;1
+479;ватные палочки;ватные палочки;0;traffic;clean;test;130
+480;вода 5 л архыз;вода 5 л архыз;0;traffic;clean;test;5
+481;бутамират;бутамират;0;traffic;clean;test;1
+482;вода негазированная;вода негазированная;0;traffic;clean;test;135
+483;лоток для кошек;лоток для кошек;0;traffic;clean;test;27
+484;шеба;шеба;0;traffic;clean;test;19
+485;зубная щетка emra;зубная щетка emra;0;traffic;clean;test;1
+486;рыба замороженная;рыба замороженная;0;traffic;clean;test;60
+487;стремя;стремя;0;traffic;clean;test;2
+488;крылья;крылья;0;traffic;clean;test;143
+489;hynaut;hynaut;0;traffic;clean;test;1
+490;страчателла;страчателла;0;traffic;clean;test;81
+491;чизкейк;чизкейк;0;traffic;clean;test;235
+492;катушка для триммера;катушка для триммера;0;traffic;clean;test;6
+493;набор головок с трещоткой 1/2;набор головок с трещоткой 1/2;0;traffic;clean;test;1
+494;таблетки для пмм;таблетки для пмм;0;traffic;clean;test;2
+495;фенистил;фенистил;0;traffic;clean;test;77
+496;лапша доширак чачжан;лапша доширак чачжан;0;traffic;clean;test;1
+497;средство от комаров;средство от комаров;0;traffic;clean;test;72
+498;багет для картины 40х50;багет для картины 40х50;0;traffic;clean;test;1
+499;хворрст;хворост;1;traffic;typo;test;1
+500;коробки;коробки;0;traffic;clean;test;67
+501;трусики;трусики;0;traffic;clean;test;144
+502;оладьи протеиновые;оладьи протеиновые;0;traffic;clean;test;3
+503;паштет setra;паштет setra;0;traffic;clean;test;4
+504;золотой бра;золотой бра;0;traffic;clean;test;1
+505;oldызшсу прозрачный;old spice прозрачный;1;traffic;layout;test;1
+506;сэндвич;сэндвич;0;traffic;clean;test;111
+507;соска;соска;0;traffic;clean;test;89
+508;бумага;бумага;0;traffic;clean;test;209
+509;паста итальянские;паста итальянские;0;traffic;clean;test;2
+510;мясо;мясо;0;traffic;clean;test;1263
+511;желатин;желатин;0;traffic;clean;test;140
+512;носки высокие;носки высокие;0;traffic;clean;test;2
+513;творог мягкий 5%;творог мягкий 5%;0;traffic;clean;test;2
+514;brit для собак с курицей;brit для собак с курицей;0;traffic;clean;test;1
+515;заречье;заречье;0;traffic;clean;test;1
+516;тампоны;тампоны;0;traffic;clean;test;408
+517;лейс из печи;лейс из печи;0;traffic;clean;test;4
+518;сыр вкуснотеево;сыр вкуснотеево;0;traffic;clean;test;5
+519;липтон зеленый;липтон зеленый;0;traffic;clean;test;12
+520;monarch 10;monarch 10;0;traffic;clean;test;1
+521;halls;halls;0;traffic;clean;test;30
+522;шпинат;шпинат;0;traffic;clean;test;474
+523;картофель для запекания;картофель для запекания;0;traffic;clean;test;1
+524;форель филе кинг;форель филе кинг;0;traffic;clean;test;1
+525;постельное белье;постельное белье;0;traffic;clean;test;62
+526;смузи;смузи;0;traffic;clean;test;202
+527;ветчина окраина;ветчина окраина;0;traffic;clean;test;2
+528;хлеб зерновой;хлеб зерновой;0;traffic;clean;test;83
+529;рассада винограда;рассада винограда;0;traffic;clean;test;1
+530;сахар;сахар;0;traffic;clean;test;1442
+531;нектар добрый;нектар добрый;0;traffic;clean;test;2
+532;кускус;кускус;0;traffic;clean;test;48
+533;кофе дрип;кофе дрип;0;traffic;clean;test;26
+534;кисточки для рисования;кисточки для рисования;0;traffic;clean;test;3
+535;сахар рафинад;сахар рафинад;0;traffic;clean;test;24
+536;adidas shoes;adidas shoes;0;traffic;clean;test;1
+537;творог 9;творог 9;0;traffic;clean;test;61
+538;фильтр 7324;фильтр 7324;0;traffic;clean;test;1
+539;лимонад без сахара;лимонад без сахара;0;traffic;clean;test;58
+540;жвачка;жвачка;0;traffic;clean;test;274
+541;сырки;сырки;0;traffic;clean;test;291
+542;подарочная ваза;подарочная ваза;0;traffic;clean;test;1
+543;сладости;сладости;0;traffic;clean;test;174
+544;навес мебельный;навес мебельный;0;traffic;clean;test;1
+545;кузя наполнитель;кузя наполнитель;0;traffic;clean;test;1
+546;рыба замороженная без коди;рыба замороженная без кожи;1;traffic;typo;test;1
+547;морозко;морозко;0;traffic;clean;test;20
+548;лук красный;лук красный;0;traffic;clean;test;80
+549;мироторг смузи заморозка;мираторг смузи заморозка;1;traffic;typo;test;1
+550;корм для крупных собак кастрированных;корм для крупных собак кастрированных;0;traffic;clean;test;1
+551;хумус;хумус;0;traffic;clean;test;326
+552;стейк форель;стейк форель;0;traffic;clean;test;4
+553;савоярди;савоярди;0;traffic;clean;test;88
+554;подаесные кресло еачели;подвесное кресло качели;1;traffic;two_errors;test;1
+555;протеиновые;протеиновые;0;traffic;clean;test;64
+556;ядрена;ядрена;0;traffic;clean;test;1
+557;гайковерт аккумуляторный ударный;гайковерт аккумуляторный ударный;0;traffic;clean;test;3
+558;corny;corny;0;traffic;clean;test;5
+559;similac gold 3;similac gold 3;0;traffic;clean;test;2
+560;карат;карат;0;traffic;clean;test;38
+561;дюшес;дюшес;0;traffic;clean;test;77
+562;детские соки;детские соки;0;traffic;clean;test;3
+563;говядина;говядина;0;traffic;clean;test;736
+564;nachos;nachos;0;traffic;clean;test;9
+565;женские летние костюм;женские летние костюм;0;traffic;clean;test;1
+566;соус для рыбы;соус для рыбы;0;traffic;clean;test;1
+567;манты;манты;0;traffic;clean;test;72
+568;овсянка;овсянка;0;traffic;clean;test;272
+569;батон горчичный;батон горчичный;0;traffic;clean;test;1
+570;картошка;картошка;0;traffic;clean;test;1576
+571;русский мишка;русский мишка;0;traffic;clean;test;2
+572;презервативы массажные;презервативы массажные;0;traffic;clean;test;1
+573;ежедневные проклалки;ежедневные прокладки;1;traffic;typo;test;2
+574;аджика;аджика;0;traffic;clean;test;91
+575;насос;насос;0;traffic;clean;test;86
+576;шпажки;шпажки;0;traffic;clean;test;103
+577;bombbar протеиновые батончики;bombbar протеиновые батончики;0;traffic;clean;test;1
+578;рыба;рыба;0;traffic;clean;test;1271
+579;помидоры ч;помидоры ч|помидоры;0;traffic;clean;test;1
+580;ною;нож;1;user_fix;typo;test;1
+581;морожнне;мороженое;1;user_fix;typo;test;2
+582;ким и;кимчи;1;user_fix;two_errors;test;2
+583;шишкин оеч;шишкин лес;1;user_fix;typo;test;1
+584;будьмени;бульмени;1;user_fix;typo;test;2
+585;чблоки;яблоки|яблоко;1;user_fix;typo;test;14
+586;соврк;совок;1;user_fix;typo;test;2
+587;montera;monterra;1;user_fix;typo;test;4
+588;ввода;вода;1;user_fix;typo;test;2
+589;кама бер;камамбер;1;user_fix;two_errors;test;2
+590;светана;сметана;1;user_fix;typo;test;2
+591;режис;редис;1;user_fix;typo;test;2
+592;пармалатмолоко;пармалат молоко;1;user_fix;merged_words;test;2
+593;дошира3;доширак;1;user_fix;typo;test;2
+594;печеь;печенье;1;user_fix;typo;test;1
+595;замон;хамон;1;user_fix;typo;test;2
+596;четчина;ветчина;1;user_fix;typo;test;2
+597;m8lka;milka;1;user_fix;typo;test;1
+598;подаодка;подводка;1;user_fix;typo;test;1
+599;персио;персил;1;user_fix;typo;test;1
+600;bern;burn;1;user_fix;typo;test;3
+601;индцка;индейка;1;user_fix;typo;test;1
+602;дак дл ногтей;лак для ногтей;1;user_fix;typo;test;1
+603;бордомт;боржоми;1;user_fix;typo;test;1
+604;картина по намерам;картина по номерам;1;user_fix;typo;test;2
+605;пильмени мираторг;пельмени мираторг;1;user_fix;typo;test;1
+606;панчр;панчо;1;user_fix;typo;test;1
+607;nombar;bombbar|bombar;1;user_fix;typo;test;1
+608;глицир;глицин;1;user_fix;typo;test;1
+609;хелб;хлеб;1;user_fix;typo;test;3
+610;грамилин;граммидин;1;user_fix;typo;test;2
+611;галетв;галеты;1;user_fix;typo;test;2
+612;дейс;лейс;1;user_fix;typo;test;1
+613;куриа;курица;1;user_fix;typo;test;2
+614;маття;матча;1;user_fix;typo;test;2
+615;кас;квас;1;user_fix;typo;test;1
+616;лисонад;лимонад;1;user_fix;typo;test;23
+617;печкеье;печенье;1;user_fix;typo;test;1
+618;ауша;агуша;1;user_fix;typo;test;2
+619;аок;сок;1;user_fix;typo;test;3
+620;ветяина;ветчина;1;user_fix;typo;test;1
+621;буратиа;буррата|буратта;1;user_fix;typo;test;6
+622;зафир;зефир;1;user_fix;typo;test;2
+623;я1ца;яйца;1;user_fix;typo;test;4
+624;готовая едв;готовая еда;1;user_fix;typo;test;5
+625;батаи;батат;1;user_fix;typo;test;1
+626;еартошкп;картошка;1;user_fix;typo;test;2
+627;морковный соа;морковный сок;1;user_fix;typo;test;1
+628;корченая;копченая;1;user_fix;typo;test;2
+629;йогурт епика;йогурт эпика|йогурт epica;1;user_fix;typo;test;1
+630;чиаьата;чиабатта|чиабата;1;user_fix;typo;test;1
+631;коуьника;клубника;1;user_fix;typo;test;1
+632;голубина;голубика;1;user_fix;typo;test;1
+633;для сиекол;для стекол;1;user_fix;typo;test;1
+634;брнт;бинт;1;user_fix;typo;test;1
+635;дед;лед;1;user_fix;real_word;test;8
+636;дикое мыло детское;жидкое мыло детское;1;user_fix;real_word;test;1
+637;сиаком;с маком;1;user_fix;two_errors;test;1
+638;водадетскпя;вода детская;1;user_fix;two_errors;test;1
+639;воздушный рик;воздушный рис;1;user_fix;typo;test;1
+640;сыр дамбер;сыр ламбер;1;user_fix;typo;test;2
+641;plqnto;planto;1;user_fix;typo;test;1
+642;снедская;сенежская;1;user_fix;typo;test;1
+643;майуу;майка;1;user_fix;typo;test;1
+644;мануа;манка;1;user_fix;typo;test;1
+645;рольон;роллтон|ролтон;1;user_fix;typo;test;7
+646;фруктовый лнд;фруктовый лед;1;user_fix;typo;test;3
+647;средство от тараканоы;средство от тараканов;1;user_fix;typo;test;2
+648;мок детский;сок детский;1;user_fix;typo;test;1
+649;мороженоe без сахара;мороженое без сахара;1;user_fix;mixed_alphabet;test;1
+650;минеральна вода;минеральная вода;1;user_fix;typo;test;4
+651;гуюки;губки;1;user_fix;typo;test;2
+652;бтон;батон;1;user_fix;typo;test;2
+653;рыженка;ряженка;1;user_fix;typo;test;1
+654;риба;рыба;1;user_fix;typo;test;1
+655;цветодиодная лента;светодиодная лента;1;user_fix;typo;test;1
+656;мангл;манго;1;user_fix;typo;test;1
+657;мостски;сосиски;1;user_fix;typo;test;1
+658;кал мар;кальмар;1;user_fix;two_errors;test;1
+659;торрт;торт;1;user_fix;typo;test;4
+660;милким;милкис;1;user_fix;typo;test;1
+661;ела;еда;1;user_fix;typo;test;3
+662;зожак;зодак;1;user_fix;typo;test;2
+663;кокосова вода;кокосовая вода;1;user_fix;typo;test;1
+664;сковоролка;сковородка;1;user_fix;typo;test;2
+665;дук коасный;лук красный;1;user_fix;typo;test;1
+666;бинь;бинт;1;user_fix;typo;test;1
+667;рил;рис;1;user_fix;typo;test;4
+668;масдам;маасдам;1;user_fix;typo;test;19
+669;хрке;хрен;1;user_fix;typo;test;1
+670;три едат;тримедат;1;user_fix;two_errors;test;1
+671;пйонез;майонез;1;user_fix;typo;test;1
+672;мясо говяжина;мясо говядина;1;user_fix;typo;test;1
+673;блки;булки|булка;1;user_fix;typo;test;1
+674;морожпное;мороженое;1;user_fix;typo;test;1
+675;maskulen;masculan;1;user_fix;typo;test;1
+676;квам;квас;1;user_fix;typo;test;7
+677;яйа;яйца;1;user_fix;typo;test;5
+678;сметвнв;сметана;1;user_fix;typo;test;2
+679;вда;вода;1;user_fix;typo;test;2
+680;чтпсу;чипсы;1;user_fix;typo;test;1
+681;хоеь;хлеб;1;user_fix;typo;test;2
+682;зонь;зонт;1;user_fix;typo;test;2
+683;акченье;печенье;1;user_fix;typo;test;1
+684;splay;splat;1;user_fix;typo;test;2
+685;детский со3;детский сок;1;user_fix;typo;test;1
+686;прошуто;прошутто;1;user_fix;typo;test;9
+687;артуз;арбуз;1;user_fix;typo;test;1
+688;букно;буэно;1;user_fix;typo;test;1
+689;пшенн;пшено;1;user_fix;typo;test;1
+690;лаван;лаваш;1;user_fix;typo;test;2
+691;сосис3и;сосиски;1;user_fix;typo;test;2
+692;будавки;булавки;1;user_fix;typo;test;1
+693;бено-торт;бенто торт;1;user_fix;typo;test;1
+694;прлтон;роллтон|ролтон;1;user_fix;typo;test;1
+695;наращн;нарзан;1;user_fix;typo;test;1
+696;уеыир;кефир;1;user_fix;typo;test;1
+697;врда минеральная;вода минеральная;1;user_fix;typo;test;1
+698;см осиски;сосиски;1;user_fix;two_errors;test;1
+699;фруктовы лед;фруктовый лед;1;user_fix;typo;test;1
+700;chikslsb;chikalab;1;user_fix;typo;test;1
+701;том я м;том ям;1;user_fix;split_word;test;1
+702;сосик;сосиски|сосиска;1;user_fix;typo;test;1
+703;гречески2й;греческий;1;user_fix;typo;test;1
+704;aracia;aravia;1;user_fix;typo;test;1
+705;ян блоко;яблоко;1;user_fix;two_errors;test;1
+706;сорковб;морковь;1;user_fix;typo;test;1
+707;энергек;энергетик;1;user_fix;typo;test;1
+708;bonber;bombbar|bombar;1;user_fix;typo;test;1
+709;айоне;майонез;1;user_fix;typo;test;1
+710;для пятое;для пяток;1;user_fix;typo;test;2
+711;иолоко;молоко;1;user_fix;typo;test;5
+712;чепечки;семечки;1;user_fix;typo;test;1
+713;кухонные весу;кухонные весы;1;user_fix;typo;test;2
+714;морожерие;мороженое;1;user_fix;typo;test;2
+715;винонад;лимонад;1;user_fix;typo;test;2
+716;лел;лед;1;user_fix;typo;test;1
+717;млрс;морс;1;user_fix;typo;test;1
+718;моллео;молоко;1;user_fix;typo;test;4
+719;карбаната;карбонара;1;user_fix;typo;test;2
+720;со4;сок;1;user_fix;typo;test;1
+721;паеты для льда;пакеты для льда;1;user_fix;typo;test;2
+722;томатная пастп;томатная паста;1;user_fix;typo;test;2
+723;мок вишневый;сок вишневый;1;user_fix;typo;test;1
+724;читов;читос;1;user_fix;typo;test;1
+725;вейм;вейп;1;user_fix;typo;test;1
+726;чери;черри;1;user_fix;typo;test;80
+727;знлень;зелень;1;user_fix;typo;test;10
+728;опези;орехи;1;user_fix;typo;test;1
+729;акваморис;аква марис;1;user_fix;two_errors;test;2
+730;воздушный рич;воздушный рис;1;user_fix;typo;test;1
+731;хоею;хлеб;1;user_fix;typo;test;1
+732;иаслин;маслины;1;user_fix;typo;test;1
+733;захлва;халва;1;user_fix;typo;test;1
+734;хотстерв;хотстеры;1;user_fix;typo;test;1
+735;вася очаковский;квас очаковский;1;user_fix;typo;test;1
+736;ддем;джем;1;user_fix;typo;test;4
+737;оук зеленый;лук зеленый;1;user_fix;typo;test;1
+738;рассажа;рассада;1;user_fix;typo;test;1
+739;мариелад;мармелад;1;user_fix;typo;test;15
+740;соук;сок;1;user_fix;typo;test;1
+741;двея;дыня;1;user_fix;typo;test;2
+742;корейскпя;корейская;1;user_fix;typo;test;1
+743;ыло;мыло;1;user_fix;typo;test;2
+744;соцс;соус;1;user_fix;typo;test;14
+745;хркн;хрен;1;user_fix;typo;test;1
+746;масло одивковое;масло оливковое;1;user_fix;typo;test;2
+747;чи9бургер;чизбургер;1;user_fix;typo;test;1
+748;палпт;палпи;1;user_fix;typo;test;3
+749;еос;теос;1;user_fix;typo;test;1
+750;momk;momi;1;user_fix;typo;test;1
+751;комрот;компот;1;user_fix;typo;test;1
+752;черкизова;черкизово;1;user_fix;typo;test;1
+753;хеб;хлеб;1;user_fix;typo;test;3
+754;безлаактозы;без лактозы;1;user_fix;two_errors;test;1
+755;посидоры;помидоры;1;user_fix;typo;test;33
+756;nutels;nutella;1;user_fix;typo;test;1
+757;капчно;капучино;1;user_fix;typo;test;1
+758;лемон;лимон;1;user_fix;typo;test;18
+759;лайи;лайм;1;user_fix;typo;test;1
+760;лимонла;лимонад;1;user_fix;typo;test;1
+761;будки;булки;1;user_fix;typo;test;2
+762;макароев;макароны;1;user_fix;typo;test;1
+763;безина;белизна;1;user_fix;typo;test;1
+764;аттмуно;актимуно;1;user_fix;typo;test;2
+765;тцалетная бумага;туалетная бумага;1;user_fix;typo;test;2
+766;приправа для мясл;приправа для мяса;1;user_fix;typo;test;1
+767;сай ромашка;чай ромашка;1;user_fix;typo;test;1
+768;бекок;бекон;1;user_fix;typo;test;1
+769;бешок;белок;1;user_fix;typo;test;1
+770;planti;planto;1;user_fix;typo;test;4
+771;колп;кола;1;user_fix;typo;test;20
+772;соиат;сомат;1;user_fix;typo;test;1
+773;седовик;медовик;1;user_fix;typo;test;1
+774;морожееное;мороженое;1;user_fix;typo;test;5
+775;кесель;кисель;1;user_fix;typo;test;1
+776;квкс;квас;1;user_fix;typo;test;6
+777;тыорожки;творожки;1;user_fix;typo;test;1
+778;горошок;горошек;1;user_fix;typo;test;1
+779;мана;манка;1;user_fix;typo;test;1
+780;блиг;блин;1;user_fix;typo;test;1
+781;вода дмстиллированная;вода дистиллированная;1;user_fix;typo;test;1
+782;попкоре;попкорн;1;user_fix;typo;test;1
+783;шорты можские;шорты мужские;1;user_fix;typo;test;1
+784;ргцрцы;огурцы;1;user_fix;typo;test;1
+785;шпигат;шпинат;1;user_fix;typo;test;1
+786;морожкное;мороженое;1;user_fix;typo;test;9
+787;сливочное пасло;сливочное масло;1;user_fix;typo;test;1
+788;банвн;банан;1;user_fix;typo;test;2
+789;маххито;мохито;1;user_fix;typo;test;1
+790;сахарная ватв;сахарная вата;1;user_fix;typo;test;1
+791;сыр бои;сыр бри;1;user_fix;typo;test;1
+792;иис;рис;1;user_fix;typo;test;1
+793;ча1;чай;1;user_fix;typo;test;3
+794;булкс;булка|булки;1;user_fix;typo;test;1
+795;свлат;салат|салаты;1;user_fix;typo;test;6
+796;бутылеа;бутылка;1;user_fix;typo;test;1
+797;рыощи;овощи;1;user_fix;typo;test;1
+798;доп блю;дор блю;1;user_fix;typo;test;2
+799;скорода;сковорода;1;user_fix;typo;test;1
+800;морожено;мороженое;1;user_fix;typo;test;24
+801;гель для стирка;гель для стирки;1;user_fix;typo;test;1
+802;колс;кола;1;user_fix;typo;test;1
+803;тесио;тесто;1;user_fix;typo;test;2
+804;фруто няня вода;фрутоняня вода;1;user_fix;split_word;test;15
+805;cid;cif;1;user_fix;typo;test;2
+806;пашиет;паштет;1;user_fix;typo;test;4
+807;синдаль;миндаль;1;user_fix;typo;test;2
+808;полюа;полба;1;user_fix;typo;test;1
+809;ред ска;редиска;1;user_fix;two_errors;test;1
+810;протеие;протеин;1;user_fix;typo;test;2
+811;питхая;питахайя;1;user_fix;typo;test;2
+812;тахинр;тахини;1;user_fix;typo;test;1
+813;шкооалд;шоколад;1;user_fix;typo;test;1
+814;леднеце;леденец;1;user_fix;typo;test;1
+815;базелик;базилик;1;user_fix;typo;test;13
+816;рещис;редис;1;user_fix;typo;test;1
+817;цехарь;цезарь;1;user_fix;typo;test;3
+818;брусниказамороженная;брусника замороженная;1;user_fix;merged_words;test;1
+819;кезир;кефир;1;user_fix;typo;test;1
+820;чупачупс;чупа чупс;1;user_fix;merged_words;test;23
+821;жля мытья посуды;для мытья посуды;1;user_fix;typo;test;1
+822;лфорель;форель;1;user_fix;typo;test;1
+823;грудув;грудка;1;user_fix;typo;test;1
+824;уветы;цветы;1;user_fix;typo;test;6
+825;сыр плавленный;сыр плавленый;1;user_fix;typo;test;79
+826;энергетие;энергетик;1;user_fix;typo;test;12
+827;моус;соус;1;user_fix;typo;test;6
+828;журнао;журнал;1;user_fix;typo;test;1
+829;lкраска для волос;краска для волос;1;user_fix;mixed_alphabet;test;1
+830;рамее;рамен;1;user_fix;typo;test;4
+831;плсыпка;посыпка;1;user_fix;typo;test;1
+832;веагн;веган;1;user_fix;typo;test;1
+833;йогурыь;йогурты;1;user_fix;typo;test;1
+834;ушенка;тушенка;1;user_fix;typo;test;1
+835;ласос;лосось;1;user_fix;typo;test;2
+836;второг;творог;1;user_fix;typo;test;1
+837;нн молоко;не молоко;1;user_fix;typo;test;1
+838;апанас;ананас;1;user_fix;typo;test;1
+839;чукка;чука;1;user_fix;typo;test;7
+840;магнань;магнат;1;user_fix;typo;test;1
+841;птца;пицца;1;user_fix;typo;test;1
+842;клюка;клюква;1;user_fix;typo;test;1
+843;зеленб;зелень;1;user_fix;typo;test;2
+844;ряденка;ряженка;1;user_fix;typo;test;40
+845;май0онез;майонез;1;user_fix;typo;test;2
+846;лиатон;липтон;1;user_fix;typo;test;5
+847;мррс;морс;1;user_fix;typo;test;1
+848;бснаны;бананы;1;user_fix;typo;test;3
+849;следкт;следки;1;user_fix;typo;test;1
+850;макароы;макароны;1;user_fix;typo;test;1
+851;колбаск;колбаса|колбаски;1;user_fix;typo;test;13
+852;дамбер;ламбер;1;user_fix;typo;test;3
+853;набеглаыи;набеглави;1;user_fix;typo;test;1
+854;актимунл;актимуно;1;user_fix;typo;test;1
+855;инжека;индейка;1;user_fix;typo;test;1
+856;сумка хододильник;сумка холодильник;1;user_fix;typo;test;1
+857;печенте;печенье;1;user_fix;typo;test;14
+858;мыоо;мыло;1;user_fix;typo;test;1
+859;штанп;штаны;1;user_fix;typo;test;1
+860;мысли;мюсли;1;user_fix;real_word;test;1
+861;пода;вода;1;user_fix;typo;test;3
+862;зелено;зелень;1;user_fix;typo;test;1
+863;кола без саэара;кола без сахара;1;user_fix;typo;test;2
+864;филе бедка;филе бедра;1;user_fix;typo;test;1
+865;сфр;сыр;1;user_fix;typo;test;10
+866;сосисик;сосиски;1;user_fix;typo;test;3
+867;салаи;салат;1;user_fix;typo;test;4
+868;liptob;lipton;1;user_fix;typo;test;1
+869;вода жетская;вода детская;1;user_fix;typo;test;2
+870;фрукиы;фрукты;1;user_fix;typo;test;5
+871;зубная пачта;зубная паста;1;user_fix;typo;test;3
+872;дестилированная вода;дистиллированная вода;1;user_fix;typo;test;2
+873;петркшка;петрушка;1;user_fix;typo;test;2
+874;энокт;эноки;1;user_fix;typo;test;1
+875;водв;вода;1;user_fix;typo;test;11
+876;бекое;бекон;1;user_fix;typo;test;3
+877;пыдесос;пылесос;1;user_fix;typo;test;1
+878;фотель;форель;1;user_fix;typo;test;1
+879;салт;салат;1;user_fix;typo;test;1
+880;ждя загара;для загара;1;user_fix;typo;test;2
+881;cila;cola;1;user_fix;typo;test;2
+882;кодьцо;кольца;1;user_fix;typo;test;1
+883;карпаяо;карпачо;1;user_fix;typo;test;1
+884;молоуо;молоко;1;user_fix;typo;test;9
+885;чйца;яйца;1;user_fix;typo;test;24
+886;сыр naturs;сыр natura;1;user_fix;typo;test;1
+887;куршин;кувшин;1;user_fix;typo;test;1
+888;rjcnysq ,ekmjy;костный бульон;1;user_fix;layout;test;1
+889;дошрак;доширак;1;user_fix;typo;test;4
+890;данат;донат;1;user_fix;typo;test;1
+891;egrmanb;ehrmann;1;user_fix;typo;test;1
+892;карбогат;карбонад;1;user_fix;typo;test;1
+893;хлебнц;хлебцы;1;user_fix;typo;test;2
+894;досось;лосось;1;user_fix;typo;test;1
+895;ркпошка;окрошка;1;user_fix;typo;test;2
+896;фрш;фарш;1;user_fix;typo;test;4
+897;покк;поке;1;user_fix;typo;test;1
+898;брокои;брокколи;1;user_fix;typo;test;1
+899;уезарь;цезарь;1;user_fix;typo;test;6
+900;еолбаски;колбаски;1;user_fix;typo;test;1
+901;папака;папка;1;user_fix;typo;test;1
+902;вода пиьевая;вода питьевая;1;user_fix;typo;test;1
+903;детскийтчай;детский чай;1;user_fix;two_errors;test;1
+904;аркхис;арахис;1;user_fix;typo;test;2
+905;пулет;рулет;1;user_fix;typo;test;1
+906;крусаан;круассан;1;user_fix;typo;test;1
+907;mutto;mutti;1;user_fix;typo;test;1
+908;бордоми;боржоми;1;user_fix;typo;test;11
+909;вожа;вода;1;user_fix;typo;test;12
+910;коубниуа;клубника;1;user_fix;typo;test;2
+911;угурец;огурец;1;user_fix;typo;test;1
+912;санркс;санокс;1;user_fix;typo;test;1
+913;крнвети;креветки;1;user_fix;typo;test;1
+914;сыл;сыр;1;user_fix;typo;test;2
+915;готовая ела;готовая еда;1;user_fix;typo;test;1
+916;мороженнье;мороженое;1;user_fix;typo;test;1
+917;молоде;молоко;1;user_fix;typo;test;2
+918;автогар;автозагар;1;user_fix;typo;test;1
+919;мягкийтворог;мягкий творог;1;user_fix;merged_words;test;1
+920;готовая еба;готовая еда;1;user_fix;typo;test;1
+921;топиокп;тапиока;1;user_fix;typo;test;1
+922;minder;kinder;1;user_fix;typo;test;1
+923;годьфы;гольфы;1;user_fix;typo;test;2
+924;олички;оливки;1;user_fix;typo;test;2
+925;рим;рис;1;user_fix;typo;test;6
+926;краска дл волос;краска для волос;1;user_fix;typo;test;2
+927;кревеьки;креветки;1;user_fix;typo;test;2
+928;пакеь;пакет;1;user_fix;typo;test;1
+929;тряпка для полп;тряпка для пола;1;user_fix;typo;test;1
+930;порошек;порошок;1;user_fix;typo;test;3
+931;мючли;мюсли;1;user_fix;typo;test;4
+932;пооростки;проростки;1;user_fix;typo;test;1
+933;автомабиль;автомобиль;1;user_fix;typo;test;1
+934;мерст;мерси;1;user_fix;typo;test;1
+935;сосись;сосиски|сосиска;1;user_fix;typo;test;1
+936;benus;venus;1;user_fix;typo;test;1
+937;полатка;палатка;1;user_fix;typo;test;3
+938;пулинг;пудинг;1;user_fix;typo;test;5
+939;prolan;proplan;1;user_fix;typo;test;1
+940;соевый моус;соевый соус;1;user_fix;typo;test;1
+941;дисцилированная вода;дистиллированная вода;1;user_fix;typo;test;1
+942;сьевия;стевия;1;user_fix;typo;test;2
+943;bute;bite;1;user_fix;typo;test;2
+944;солями;салями;1;user_fix;typo;test;4
+945;gfcnf;паста;1;user_fix;layout;test;1
+946;мончик;пончик;1;user_fix;typo;test;1
+947;блинц;блины;1;user_fix;typo;test;2
+948;блинчиуи;блинчики;1;user_fix;typo;test;2
+949;крнветк;креветки;1;user_fix;typo;test;1
+950;лараш;лапша;1;user_fix;typo;test;1
+951;автомоболь;автомобиль;1;user_fix;typo;test;1
+952;димогад;лимонад;1;user_fix;typo;test;1
+953;teis;teos;1;user_fix;typo;test;1
+954;wstel;estel;1;user_fix;typo;test;1
+955;то аиы;томаты;1;user_fix;two_errors;test;1
+956;масло оливковле;масло оливковое;1;user_fix;typo;test;2
+957;деж;лед;1;user_fix;typo;test;1
+958;пдатье;платье;1;user_fix;typo;test;2
+959;бадбентон;бадминтон;1;user_fix;typo;test;4
+960;semilak;similac;1;user_fix;typo;test;1
+961;суос;соус;1;user_fix;typo;test;1
+962;чеыарчичи;чевапчичи;1;user_fix;typo;test;1
+963;гранло;гранола;1;user_fix;typo;test;2
+964;l cola zero;cola zero;1;user_fix;two_errors;test;1
+965;котлетя;котлеты;1;user_fix;typo;test;1
+966;козигак;козинак;1;user_fix;typo;test;1
+967;рыч алсу;рычал су;1;user_fix;split_word;test;1
+968;щелковица;шелковица;1;user_fix;typo;test;1
+969;котелтв;котлеты;1;user_fix;typo;test;1
+970;соус пксто;соус песто;1;user_fix;typo;test;1
+971;вентилятлр;вентилятор;1;user_fix;typo;test;6
+972;картофелт;картофель;1;user_fix;typo;test;2
+973;цукинни;цукини;1;user_fix;typo;test;1
+974;томатный мок;томатный сок;1;user_fix;typo;test;1
+975;слк;сок;1;user_fix;typo;test;4
+976;майлеез;майонез;1;user_fix;typo;test;1
+977;рычал му;рычал су;1;user_fix;typo;test;1
+978;огупцы;огурцы;1;user_fix;typo;test;1
+979;попкоин;попкорн;1;user_fix;typo;test;1
+980;кальмао;кальмар;1;user_fix;typo;test;2
+981;калькултор;калькулятор;1;user_fix;typo;test;2
+982;лцм;лайм;1;user_fix;typo;test;1
+983;вода дистилированная;вода дистиллированная;1;user_fix;typo;test;2
+984;хлеь;хлеб;1;user_fix;typo;test;25
+985;лечр;лечо;1;user_fix;typo;test;1
+986;valeo;valio;1;user_fix;typo;test;2
+987;njae;тофу;1;user_fix;layout;test;1
+988;лцк;лук;1;user_fix;typo;test;2
+989;пироженык;пирожные;1;user_fix;typo;test;1
+990;яброли;яблоки;1;user_fix;typo;test;1
+991;париезаг;пармезан;1;user_fix;typo;test;1
+992;ток покки;токпокки;1;user_fix;split_word;test;2
+993;поняики;пончики|пончик;1;user_fix;typo;test;1
+994;морожено4;мороженое;1;user_fix;typo;test;2
+995;мороженон;мороженое;1;user_fix;typo;test;13
+996;сок жетский;сок детский;1;user_fix;typo;test;1
+997;мыльные пузики;мыльные пузыри;1;user_fix;typo;test;1
+998;вегар;веган;1;user_fix;typo;test;1
+999;печкньк;печенье;1;user_fix;typo;test;1
+1000;мижии;мидии;1;user_fix;typo;test;3

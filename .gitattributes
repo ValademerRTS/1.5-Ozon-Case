@@ -1,0 +1,10 @@
+*.py text eol=lf
+*.md text eol=lf
+db.py -text
+main.py -text
+template.py -text
+previous_v2.py -text
+data/*.csv -text
+*.gz binary
+*.zip binary
+*.pdf binary
