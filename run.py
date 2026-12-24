@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+from time import perf_counter
 import zipfile
 
 from evaluation import load_rows, metrics, norm, outcome
@@ -145,14 +146,14 @@ def verify(pipeline, checker, rows, new_ids, args):
                 mismatches.append((row.id, name))
     tag = "113" if args.new_only else "1000"
     write_csv(f"answers-{tag}.csv", records)
-    groups = ["new113"] if args.new_only else ["all", "new113"]
+    groups = ["new113"] if args.new_only else ["all", "new113", "common887"]
     summary = {}
     for group in groups:
         summary[group] = {}
         for name in predictions[0]:
             stats = metrics(outcome(row, answers[name])
                             for row, answers in zip(rows, predictions, strict=True)
-                            if group == "all" or row.id in new_ids)
+                            if group == "all" or (row.id in new_ids) == (group == "new113"))
             summary[group][name] = stats
             print(f"{group:7} {name:24} F0.5={stats['f05']:.2f}%  "
                   f"TP={stats['tp']}  BROKEN={stats['broken']}")
@@ -163,6 +164,22 @@ def verify(pipeline, checker, rows, new_ids, args):
     print(f"OK: все ответы совпали с отчётом ({len(rows)} × {len(predictions[0])}).")
 
 
+def latency(pipeline, checker, rows):
+    from v2_sage import V2Reranker
+    original = V2Reranker(pipeline, checker.model, weight=.75, keep_bonus=1.)
+    results = [dict(id=row.id) for row in rows]
+    for name, predict in (("V2", lambda q: active(q, pipeline.run_pipeline(q))),
+                          (STANDARD, original.correct), (FINAL, checker.correct)):
+        for probe in ("сыр", "молоко", "молко", "сырроссийский", "gthtw", "яблоки красные"):
+            predict(probe)
+        for row, item in zip(rows, results, strict=True):
+            start = perf_counter()
+            predict(row.query)
+            item[name] = round((perf_counter() - start) * 1000, 6)
+        print(name, "среднее, мс:", round(sum(r[name] for r in results) / len(rows), 3), flush=True)
+    write_csv("latency-ms.csv", results)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -170,6 +187,8 @@ def main():
     check.add_argument("--all", action="store_true", help="Все девять методов, включая генерацию SAGE")
     check.add_argument("--new-only", action="store_true", help="Прогон только 113 добавленных запросов")
     sub.add_parser("calibrate", help="Повторить выбор параметров на старой разметке tune")
+    sub.add_parser("rules", help="Проверить 144 строки таблицы отключений правил")
+    sub.add_parser("latency", help="Измерить время обработки запросов после прогрева на CPU")
     sub.add_parser("demo", help="Запустить веб-демо на 127.0.0.1:8000")
     sub.add_parser("query").add_argument("text", nargs="+", help="Один или несколько запросов в кавычках")
     args = parser.parse_args()
@@ -187,6 +206,11 @@ def main():
         rows, new_ids = load_test()
         if args.command == "calibrate":
             calibrate(checker, rows)
+        elif args.command == "latency":
+            latency(pipeline, checker, rows)
+        elif args.command == "rules":
+            from ablations import study
+            study(pipeline, checker.model, rows, new_ids, REPORT, write_csv)
         else:
             verify(pipeline, checker, rows, new_ids, args)
 

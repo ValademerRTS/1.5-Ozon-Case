@@ -54,6 +54,9 @@ TOTAL_FREQ = sum(DICTIONARY.values()) or 1
 VOCAB_SIZE = len(DICTIONARY) or 1
 
 MAX_EDIT_DIST = 2
+SPLIT_ALPHABETS = True
+CHECK_KNOWN_WORDS = True
+DISTANCE_POWER = 1.4
 
 # Веса для взвешенного Дамерау-Левенштейна
 W_PHONETIC = 0.35       # о <-> а, е <-> и
@@ -115,7 +118,7 @@ def normalize_query(text: str) -> tuple[list[str], bool]:
     norm_fixed = False
     new_text = re.sub(r"([а-я])([a-z]{2,})", r"\1 \2", text)
     new_text = re.sub(r"([a-z]{2,})([а-я])", r"\1 \2", new_text)
-    if new_text != text:
+    if SPLIT_ALPHABETS and new_text != text:
         norm_fixed = True
         text = new_text
 
@@ -405,7 +408,7 @@ def score_candidate(query_word: str, cand: str, prev_word: str | None, source: s
 
     lp = log_unigram_prob(cand)
     bg = bigram_bonus(prev_word, cand)
-    total_score = lp - LAMBDA * (w_dist ** 1.4) + BETA * bg
+    total_score = lp - LAMBDA * (w_dist ** DISTANCE_POWER) + BETA * bg
 
     return {
         "term": cand,
@@ -533,7 +536,7 @@ def process_token(word: str, prev_word: str | None) -> dict:
     # 2. Точное совпадение в словаре -> ранний выход O(1) для частых слов,
     #    но редкие слова (freq <= 25) проверяем на классическую 1-буквенную опечатку (свр -> сыр, доя -> для)
     # 2. Точное совпадение в словаре -> проверка на классическую опечатку (кэш O(1))
-    if word in DICTIONARY:
+    if CHECK_KNOWN_WORDS and word in DICTIONARY:
         dict_fix = find_dict_typo(word)
         if dict_fix:
             return {

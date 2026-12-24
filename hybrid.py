@@ -25,6 +25,8 @@ def transliterate(word):
 
 
 class CatalogCorrector:
+    protect_known = True
+
     def __init__(self, frequencies, model=None, whitelist=(), weight=.75, keep_bonus=1.):
         self.freq = frequencies
         self.brands = BRANDS.union(whitelist)
@@ -73,7 +75,7 @@ class CatalogCorrector:
 
     def terms(self, word):
         """Yield (candidate, OSA distance). A split uses None for distance."""
-        if (word in self.freq or word in self.brands or not word.isalpha()
+        if ((self.protect_known and word in self.freq) or word in self.brands or not word.isalpha()
                 or not 3 <= len(word) <= 40):
             return
         for term, dist, _ in process.extract_iter(word, self.vocab, scorer=OSA.distance,
